@@ -15,16 +15,16 @@ bun run dev
 Open [http://localhost:3000](http://localhost:3000). The dev server renders
 pages in workerd, the same runtime as production.
 
-| Script               | What it does                                                    |
-| -------------------- | --------------------------------------------------------------- |
-| `bun run dev`        | Vite dev server with SSR in the Workers runtime                 |
-| `bun run build`      | Production build into `.cloudflare/output/`                     |
-| `bun run preview`    | Serve the production build locally in the Workers runtime       |
+| Script               | What it does                                                        |
+| -------------------- | ------------------------------------------------------------------- |
+| `bun run dev`        | Vite dev server with SSR in the Workers runtime                     |
+| `bun run build`      | Production build into `.cloudflare/output/`                         |
+| `bun run preview`    | Serve the production build locally in the Workers runtime           |
 | `bun run deploy`     | Build and deploy to Cloudflare (`cf deploy`; needs `cf auth login`) |
-| `bun run cf-typegen` | Regenerate Worker types into `.cloudflare/types`                |
-| `bun run typecheck`  | TypeScript check                                                |
-| `bun run lint`       | ESLint                                                          |
-| `bun run format`     | Prettier                                                        |
+| `bun run cf-typegen` | Regenerate Worker types into `.cloudflare/types`                    |
+| `bun run typecheck`  | TypeScript check                                                    |
+| `bun run lint`       | Oxlint                                                              |
+| `bun run format`     | Prettier                                                            |
 
 Check a deploy without uploading it with `cf deploy --dry-run`.
 
