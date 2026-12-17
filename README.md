@@ -22,7 +22,8 @@ pages in workerd, the same runtime as production.
 | `bun run preview`                 | Serve the production build locally in the Workers runtime           |
 | `bun run deploy`                  | Build and deploy to Cloudflare (`cf deploy`; needs `cf auth login`) |
 | `bun run cf-typegen`              | Regenerate Worker types into `.cloudflare/types`                    |
-| `bun run db:migration:new <name>` | Create an empty, numbered SQL file in `migrations/`                 |
+| `bun run db:generate`             | Generate a SQL migration from changes to the `*-table.ts` files     |
+| `bun run db:migration:new <name>` | Create an empty, numbered SQL migration (for data changes)          |
 | `bun run db:migrate`              | Apply pending migrations to the local D1 database                   |
 | `bun run db:migrate:remote`       | Apply pending migrations to the production D1 database              |
 | `bun run typecheck`               | TypeScript check                                                    |
@@ -47,17 +48,10 @@ Check a deploy without uploading it with `cf deploy --dry-run`.
   - `social-share/` — social share buttons (not used on any page yet).
 - `src/shared/` — code with no business meaning that several places use:
   layout (header, footer, navigation), icons, error and 404 components,
-  `Container`, the light/dark theme (`theme-provider.tsx`, `theme-toggle.tsx`),
-  `hooks/use-scroll.ts`, `utils/cn.ts`, and `utils/seo.ts`, which builds a
-  page's title, description, Open Graph and Twitter tags for a route's `head()`.
-- `src/shared/components/ui/` — [shadcn/ui](https://ui.shadcn.com/) components,
-  copied into the repo and owned here. Several are adjusted to the site's look
-  (button variants, card header spacing, input and textarea placeholders). Add
-  more with `bunx shadcn@latest add <name>` (`components.json` points it at this
-  folder). The CLI currently writes `import { cn } from "cn"` and installs the
-  `cn` package: change the import to `@/shared/utils/cn` and run `bun remove cn`.
-- `src/infrastructure/` — platform integrations: the D1 accessor
-  (`d1.server.ts`), Google Tag Manager, and `site-origin.ts`, the origin the
+  `hooks/use-scroll.ts`, and `utils/seo.ts`, which builds a page's title,
+  description, Open Graph and Twitter tags for a route's `head()`.
+- `src/infrastructure/` — platform integrations: the Drizzle database client
+  (`db.server.ts`), Google Tag Manager, and `site-origin.ts`, the origin the
   site is served from, taken from the request and used for absolute
   share-image URLs. robots.txt and the sitemap also use the request's origin,
   so no site URL needs configuring.
@@ -68,8 +62,9 @@ A module owns everything for its capability, in files named
 `<module>-<role>`: `-type.ts` (types), `-constants.ts`, `-utils.ts` (pure
 helpers), `-functions.ts` (the module's logic, kept out of components),
 `-hooks.ts`, components (`.tsx`), and `-page.tsx` (composes the page). Add a
-`-schema.ts` for validation and a `-fn.ts` for `createServerFn` server
-functions when a module needs them; put server-only code (database, secrets)
+`-schema.ts` for validation, a `-table.ts` for its Drizzle database tables and
+a `-fn.ts` for `createServerFn` server functions when a module needs them; put
+server-only code (database, secrets)
 in `.server.ts` files, which are kept out of the client bundle. Only create
 the files a module needs.
 
@@ -85,30 +80,44 @@ the files a module needs.
 ## Database (D1)
 
 The Worker has a [D1](https://developers.cloudflare.com/d1/) database bound as
-`DB` (database `kcdi`, declared in `cloudflare.config.ts`). In server code, get
-it from `getDb()` in `src/infrastructure/d1.server.ts`:
+`DB` (database `kcdi`, declared in `cloudflare.config.ts`), accessed with
+[Drizzle ORM](https://orm.drizzle.team/). Tables are defined in the module that
+owns them, in a `-table.ts` file (for example
+`src/modules/contact/contact-table.ts`). In server code, get a Drizzle client
+from `getDb()` in `src/infrastructure/db.server.ts`:
 
 ```ts
-import { createServerFn } from "@tanstack/react-start"
+// src/modules/items/items.server.ts
+import { getDb } from "@/infrastructure/db.server"
 
-import { getDb } from "@/infrastructure/d1.server"
+import { items } from "./items-table"
 
-const listItems = createServerFn().handler(async () => {
-  const { results } = await getDb().prepare("SELECT * FROM items").all()
-  return results
-})
+export function listItems() {
+  return getDb().select().from(items)
+}
 ```
+
+Call it from a server function handler (`createServerFn`), never from a
+component or a route loader.
 
 `bun run dev` uses a local copy of the database stored in `.cloudflare/state/`,
 so local data never touches production.
 
 To change the schema:
 
-1. `bun run db:migration:new add_items` creates `migrations/0001_add_items.sql`.
-   Write the SQL in it.
-2. `bun run db:migrate` applies it to the local database.
-3. `bun run db:migrate:remote` applies it to production. Run it before you
+1. Edit or add a `-table.ts` file.
+2. `bun run db:generate` writes the SQL for the change to `migrations/`
+   (for example `0001_add_items.sql`) and updates `migrations/meta/`. Read the
+   SQL before applying it. For data changes Drizzle can't generate, use
+   `bun run db:migration:new <name>` and write the SQL yourself.
+3. `bun run db:migrate` applies it to the local database.
+4. `bun run db:migrate:remote` applies it to production. Run it before you
    deploy code that needs the new schema.
+
+Drizzle only generates migrations; `cf d1 migrations apply` applies them and
+records each applied file in the database's `d1_migrations` table. Commit the
+`.sql` files and `migrations/meta/` together, and don't edit or rename a
+migration once it has been applied anywhere.
 
 ## Environment variables
 

@@ -87,5 +87,5 @@
       ["parent", "sibling", "index"]
     ]
   },
-  "ignorePatterns": ["src/routeTree.gen.ts", ".agents/", ".claude/"]
+  "ignorePatterns": ["src/routeTree.gen.ts", "migrations/meta/", ".agents/", ".claude/"]
 }
