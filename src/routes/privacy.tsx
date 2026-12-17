@@ -1,15 +1,22 @@
-import { Metadata } from "next"
+import { createFileRoute } from "@tanstack/react-router"
 import { Calendar, Eye, Lock, Shield, Users } from "lucide-react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@gmana/react/card"
 import { Container } from "@gmana/react/container"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Khmer Can Do It - Privacy Policy",
-}
+import { seo } from "@/lib/seo"
 
-export default function PrivacyPage() {
+export const Route = createFileRoute("/privacy")({
+  head: () => ({
+    meta: seo({
+      title: "Privacy Policy",
+      description: "Khmer Can Do It - Privacy Policy",
+    }),
+  }),
+  component: PrivacyPage,
+})
+
+function PrivacyPage() {
   return (
     <Container size="2xl" className="py-20">
       {/* Header */}

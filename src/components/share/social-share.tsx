@@ -1,5 +1,3 @@
-"use client"
-
 import { cn } from "@gmana/utils"
 
 import { ShareButton } from "./share-button"

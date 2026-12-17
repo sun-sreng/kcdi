@@ -1,7 +1,4 @@
-"use client"
-
 import { useEffect, useState } from "react"
-import Link from "next/link"
 
 import { Button } from "@gmana/react/button"
 import { Icons } from "@gmana/react/icons"
@@ -10,14 +7,14 @@ import { Skeleton } from "@gmana/react/skeleton"
 export function GitHubLink() {
   return (
     <Button asChild size="sm" variant="ghost" className="h-8 shadow-none">
-      <Link
+      <a
         href="https://github.com/sun-sreng/kcdi"
         target="_blank"
         rel="noreferrer"
       >
         <Icons.gitHub />
         <StarsCount />
-      </Link>
+      </a>
     </Button>
   )
 }

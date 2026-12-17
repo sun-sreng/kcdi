@@ -1,48 +1,60 @@
 import { PropsWithChildren } from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { GoogleTagManager } from "@next/third-parties/google"
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
 import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { SpeedInsights } from "@vercel/speed-insights/react"
 
 import { ThemeProvider } from "@gmana/react/theme-provider"
-import { cn } from "@gmana/utils"
 
 import { baseUrl } from "@/lib/base-url"
+import { googleTagManagerScript } from "@/lib/google-tag-manager"
+import { seo } from "@/lib/seo"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import appCss from "@/styles/globals.css?url"
 
-import "@/styles/globals.css"
+const gtmId = import.meta.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// The share images and icons were Next.js file conventions
+// (app/opengraph-image.png, app/twitter-image.png, app/icon.png,
+// app/apple-icon.png). They now live in public/ and are declared here.
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ...seo({}),
+      { name: "robots", content: "index, follow" },
+      { property: "og:image", content: `${baseUrl}/opengraph-image.png` },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1917" },
+      { property: "og:image:height", content: "693" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${baseUrl}/twitter-image.png` },
+      { name: "twitter:image:type", content: "image/png" },
+      { name: "twitter:image:width", content: "1917" },
+      { name: "twitter:image:height", content: "693" },
+    ],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/icon.png", type: "image/png", sizes: "512x215" },
+      {
+        rel: "apple-touch-icon",
+        href: "/apple-icon.png",
+        type: "image/png",
+        sizes: "512x215",
+      },
+    ],
+    scripts: gtmId ? [{ children: googleTagManagerScript(gtmId) }] : [],
+  }),
+  shellComponent: RootDocument,
 })
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-})
-
-export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: {
-    default: "KCDI",
-    template: `%s | KCDI`,
-  },
-  robots: {
-    follow: true,
-    index: true,
-  },
-}
-
-export default function RootLayout({ children }: PropsWithChildren) {
+function RootDocument({ children }: PropsWithChildren) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn(geistSans.variable, geistMono.variable)}
-    >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
       <body className="bg-background text-foreground antialiased">
         <ThemeProvider>
           <SiteHeader />
@@ -51,9 +63,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
-        <GoogleTagManager
-          gtmId={process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID!}
-        />
+        <Scripts />
       </body>
     </html>
   )

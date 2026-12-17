@@ -1,23 +1,20 @@
-"use client"
-
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { Link, useLocation, type LinkProps } from "@tanstack/react-router"
 
 import { cn } from "@gmana/utils"
 
 interface NavLinkProps {
-  href: string
+  to: LinkProps["to"]
   children: React.ReactNode
   className?: string
 }
 
-export function NavLink({ href, children, className }: NavLinkProps) {
-  const pathname = usePathname()
-  const isActive = pathname === href
+export function NavLink({ to, children, className }: NavLinkProps) {
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const isActive = pathname === to
 
   return (
     <Link
-      href={href}
+      to={to}
       className={cn(
         "group relative text-sm font-medium transition-colors",
         "focus-visible:ring-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",

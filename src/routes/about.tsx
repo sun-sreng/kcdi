@@ -1,5 +1,4 @@
-import { Metadata } from "next"
-import Link from "next/link"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { Download, Heart, Palette, Share2, Users } from "lucide-react"
 
 import { Button } from "@gmana/react/button"
@@ -12,15 +11,21 @@ import {
 } from "@gmana/react/card"
 import { Container } from "@gmana/react/container"
 
+import { seo } from "@/lib/seo"
 import { KCDIIcon } from "@/components/icons"
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Khmer Can Do It - Empowering Cambodian creativity through personalized profile frames",
-}
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: seo({
+      title: "About",
+      description:
+        "Khmer Can Do It - Empowering Cambodian creativity through personalized profile frames",
+    }),
+  }),
+  component: AboutPage,
+})
 
-export default function AboutPage() {
+function AboutPage() {
   return (
     <Container size="2xl" className="">
       {/* Hero Section */}
@@ -174,7 +179,7 @@ export default function AboutPage() {
             <p className="text-muted-foreground mb-6">
               Start designing your personalized Khmer profile picture today
             </p>
-            <Link href="/">
+            <Link to="/">
               <Button size="lg" className="bg-primary hover:bg-primary/90">
                 Start Creating
               </Button>

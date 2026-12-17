@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+import { createFileRoute } from "@tanstack/react-router"
 import {
   AlertTriangle,
   Calendar,
@@ -11,12 +11,19 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@gmana/react/card"
 import { Container } from "@gmana/react/container"
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Khmer Can Do It - Terms of Service",
-}
+import { seo } from "@/lib/seo"
 
-export default function TermsPage() {
+export const Route = createFileRoute("/terms")({
+  head: () => ({
+    meta: seo({
+      title: "Terms of Service",
+      description: "Khmer Can Do It - Terms of Service",
+    }),
+  }),
+  component: TermsPage,
+})
+
+function TermsPage() {
   return (
     <Container size="2xl" className="py-20">
       {/* Header */}

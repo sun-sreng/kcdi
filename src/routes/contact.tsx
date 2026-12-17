@@ -1,18 +1,24 @@
-import { Metadata } from "next"
+import { createFileRoute } from "@tanstack/react-router"
 import { Heart, Mail, MapPin, MessageSquare, Phone } from "lucide-react"
 
 import { Button } from "@gmana/react/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@gmana/react/card"
 import { Container } from "@gmana/react/container"
 
+import { seo } from "@/lib/seo"
 import { ContactForm } from "@/components/contact-form"
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Khmer Can Do It - Contact us for any questions or feedback",
-}
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: seo({
+      title: "Contact",
+      description: "Khmer Can Do It - Contact us for any questions or feedback",
+    }),
+  }),
+  component: ContactPage,
+})
 
-export default function ContactPage() {
+function ContactPage() {
   return (
     <Container size="2xl" className="py-20">
       {/* Header */}

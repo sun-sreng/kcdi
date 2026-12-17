@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { Facebook, Github, Heart, Instagram, Twitter } from "lucide-react"
 
 import { Container } from "@gmana/react/container"
@@ -35,7 +35,7 @@ export function SiteFooter() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/"
+                  to="/"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Home
@@ -43,7 +43,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/about"
+                  to="/about"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   About
@@ -51,7 +51,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  to="/contact"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Contact
@@ -64,34 +64,34 @@ export function SiteFooter() {
           <div>
             <h3 className="mb-4 font-semibold">Connect</h3>
             <div className="flex gap-3">
-              <Link
+              <a
                 href="https://facebook.com"
                 className="bg-muted hover:bg-muted/80 rounded-md p-2 transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-4 w-4" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="https://instagram.com"
                 className="bg-muted hover:bg-muted/80 rounded-md p-2 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-4 w-4" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="https://twitter.com"
                 className="bg-muted hover:bg-muted/80 rounded-md p-2 transition-colors"
                 aria-label="Twitter"
               >
                 <Twitter className="h-4 w-4" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="https://github.com"
                 className="bg-muted hover:bg-muted/80 rounded-md p-2 transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="h-4 w-4" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -103,13 +103,13 @@ export function SiteFooter() {
           </p>
           <div className="text-muted-foreground flex items-center gap-6 text-sm">
             <Link
-              href="/privacy"
+              to="/privacy"
               className="hover:text-foreground transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/terms"
+              to="/terms"
               className="hover:text-foreground transition-colors"
             >
               Terms of Service

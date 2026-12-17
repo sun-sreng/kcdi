@@ -1,6 +1,4 @@
-"use client"
-
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 
 import { Container } from "@gmana/react/container"
 import { cn } from "@gmana/utils"
@@ -25,7 +23,7 @@ export function SiteHeader() {
         className="flex h-full items-center justify-between"
       >
         <Link
-          href="/"
+          to="/"
           className="flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-80"
         >
           <KCDIIcon className="text-primary h-6 w-auto" />

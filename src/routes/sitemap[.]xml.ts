@@ -1,16 +1,32 @@
-import { MetadataRoute } from "next"
+import { createFileRoute } from "@tanstack/react-router"
 
 import { baseUrl } from "@/lib/base-url"
 
-export const dynamic = "force-dynamic"
+const routes = ["", "/about", "/contact", "/privacy", "/terms"]
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const routesMap = ["", "/about", "/contact", "/privacy", "/terms"].map(
-    (route) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: new Date().toISOString(),
-    })
-  )
+// Rendered per request, like the Next.js version (`dynamic = "force-dynamic"`),
+// so <lastmod> is the time of the request.
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: () => {
+        const lastModified = new Date().toISOString()
+        const urls = routes.map(
+          (route) =>
+            `<url>\n<loc>${baseUrl}${route}</loc>\n<lastmod>${lastModified}</lastmod>\n</url>`
+        )
+        const xml = [
+          `<?xml version="1.0" encoding="UTF-8"?>`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          ...urls,
+          `</urlset>`,
+          "",
+        ].join("\n")
 
-  return [...routesMap]
-}
+        return new Response(xml, {
+          headers: { "Content-Type": "application/xml" },
+        })
+      },
+    },
+  },
+})
