@@ -1,3 +1,4 @@
+import { useHydrated } from "@tanstack/react-router"
 import { Send } from "lucide-react"
 
 import { Button } from "@gmana/react/button"
@@ -11,6 +12,9 @@ import { useContactForm } from "./contact-hooks"
 export function ContactForm() {
   const { values: formData, status, error, handleChange, handleSubmit } = useContactForm()
   const isSubmitting = status === "submitting"
+  // Until React has hydrated, a click would do a native submit that stores nothing.
+  // Keeping the button disabled also blocks Enter-key submits from the fields.
+  const hydrated = useHydrated()
 
   return (
     <Card>
@@ -21,7 +25,8 @@ export function ContactForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        {/* method="post" so a native submit can never put the visitor's details in the URL. */}
+        <form method="post" onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="name">Name</Label>
@@ -46,16 +51,15 @@ export function ContactForm() {
           {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
           <input name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-          <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={isSubmitting}>
+          <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={!hydrated || isSubmitting}>
             <Send className="mr-2 h-4 w-4" />
             {isSubmitting ? "Sending…" : "Send Message"}
           </Button>
 
-          {status === "success" && (
-            <p role="status" className="text-center text-sm text-primary">
-              Thanks, your message was sent.
-            </p>
-          )}
+          {/* Always rendered, so screen readers announce the text when it appears. */}
+          <p role="status" aria-live="polite" className="text-center text-sm text-primary empty:hidden">
+            {status === "success" ? "Thanks, your message was sent." : ""}
+          </p>
           {status === "error" && error && (
             <p role="alert" className="text-center text-sm text-destructive">
               {error}
