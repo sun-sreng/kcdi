@@ -7,7 +7,7 @@
     "build": "vite build",
     "dev": "vite dev",
     "format": "oxfmt",
-    "lint": "oxlint",
+    "lint": "oxlint --fix --fix-suggestions --fix-dangerously",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "deploy": "cf deploy",
