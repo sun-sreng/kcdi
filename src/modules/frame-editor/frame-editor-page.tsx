@@ -17,7 +17,7 @@ export function ProfileFrameEditor() {
   const frameImage = useFrameImage(selectedFrame)
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const { offset, scale, setScale, reset: resetPanZoom, getCanvasProps } = useCanvasPanZoom()
+  const { offset, scale, setScale, reset: resetPanZoom, getCanvasProps } = useCanvasPanZoom(canvasRef)
 
   const handleImageUpload = (file: File) => {
     if (!isImageFile(file)) return
