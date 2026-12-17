@@ -15,16 +15,19 @@ bun run dev
 Open [http://localhost:3000](http://localhost:3000). The dev server renders
 pages in workerd, the same runtime as production.
 
-| Script               | What it does                                                        |
-| -------------------- | ------------------------------------------------------------------- |
-| `bun run dev`        | Vite dev server with SSR in the Workers runtime                     |
-| `bun run build`      | Production build into `.cloudflare/output/`                         |
-| `bun run preview`    | Serve the production build locally in the Workers runtime           |
-| `bun run deploy`     | Build and deploy to Cloudflare (`cf deploy`; needs `cf auth login`) |
-| `bun run cf-typegen` | Regenerate Worker types into `.cloudflare/types`                    |
-| `bun run typecheck`  | TypeScript check                                                    |
-| `bun run lint`       | Oxlint                                                              |
-| `bun run format`     | Oxfmt                                                               |
+| Script                            | What it does                                                        |
+| --------------------------------- | ------------------------------------------------------------------- |
+| `bun run dev`                     | Vite dev server with SSR in the Workers runtime                     |
+| `bun run build`                   | Production build into `.cloudflare/output/`                         |
+| `bun run preview`                 | Serve the production build locally in the Workers runtime           |
+| `bun run deploy`                  | Build and deploy to Cloudflare (`cf deploy`; needs `cf auth login`) |
+| `bun run cf-typegen`              | Regenerate Worker types into `.cloudflare/types`                    |
+| `bun run db:migration:new <name>` | Create an empty, numbered SQL file in `migrations/`                 |
+| `bun run db:migrate`              | Apply pending migrations to the local D1 database                   |
+| `bun run db:migrate:remote`       | Apply pending migrations to the production D1 database              |
+| `bun run typecheck`               | TypeScript check                                                    |
+| `bun run lint`                    | Oxlint                                                              |
+| `bun run format`                  | Oxfmt                                                               |
 
 Check a deploy without uploading it with `cf deploy --dry-run`.
 
@@ -42,6 +45,34 @@ Check a deploy without uploading it with `cf deploy --dry-run`.
 - `src/lib/site-origin.ts` — the origin the site is served from, taken from the
   request, used for absolute share-image URLs. robots.txt and the sitemap also
   use the request's origin, so no site URL needs configuring.
+
+## Database (D1)
+
+The Worker has a [D1](https://developers.cloudflare.com/d1/) database bound as
+`DB` (database `kcdi`, declared in `cloudflare.config.ts`). In server code, get
+it from `getDb()` in `src/lib/db.server.ts`:
+
+```ts
+import { createServerFn } from "@tanstack/react-start"
+
+import { getDb } from "@/lib/db.server"
+
+const listItems = createServerFn().handler(async () => {
+  const { results } = await getDb().prepare("SELECT * FROM items").all()
+  return results
+})
+```
+
+`bun run dev` uses a local copy of the database stored in `.cloudflare/state/`,
+so local data never touches production.
+
+To change the schema:
+
+1. `bun run db:migration:new add_items` creates `migrations/0001_add_items.sql`.
+   Write the SQL in it.
+2. `bun run db:migrate` applies it to the local database.
+3. `bun run db:migrate:remote` applies it to production. Run it before you
+   deploy code that needs the new schema.
 
 ## Environment variables
 
