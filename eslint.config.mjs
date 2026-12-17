@@ -7,10 +7,10 @@ import tseslint from "typescript-eslint"
 
 export default defineConfig([
   globalIgnores([
-    ".output/",
-    ".nitro/",
+    "dist/",
     ".tanstack/",
-    ".vercel/",
+    ".wrangler/",
+    ".cloudflare/",
     "src/routeTree.gen.ts",
   ]),
   js.configs.recommended,

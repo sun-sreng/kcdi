@@ -2,7 +2,8 @@
 
 Create a profile picture with a KCDI frame. Built with
 [TanStack Start](https://tanstack.com/start) (React 19, Vite, Tailwind CSS v4)
-and deployed on Vercel through [Nitro](https://nitro.build).
+and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+with the [`cf` CLI](https://developers.cloudflare.com/cf/).
 
 ## Getting started
 
@@ -11,19 +12,25 @@ bun install
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). The dev server renders
+pages in workerd, the same runtime as production.
 
-| Script              | What it does                                      |
-| ------------------- | ------------------------------------------------- |
-| `bun run dev`       | Vite dev server with SSR                          |
-| `bun run build`     | Production build into `.output/`                  |
-| `bun run start`     | Serve the production build with Node              |
-| `bun run typecheck` | TypeScript check                                  |
-| `bun run lint`      | ESLint                                            |
-| `bun run format`    | Prettier                                          |
+| Script               | What it does                                                    |
+| -------------------- | --------------------------------------------------------------- |
+| `bun run dev`        | Vite dev server with SSR in the Workers runtime                 |
+| `bun run build`      | Production build into `.cloudflare/output/`                     |
+| `bun run preview`    | Serve the production build locally in the Workers runtime       |
+| `bun run deploy`     | Build and deploy to Cloudflare (`cf deploy`; needs `cf auth login`) |
+| `bun run cf-typegen` | Regenerate Worker types into `.cloudflare/types`                |
+| `bun run typecheck`  | TypeScript check                                                |
+| `bun run lint`       | ESLint                                                          |
+| `bun run format`     | Prettier                                                        |
+
+Check a deploy without uploading it with `cf deploy --dry-run`.
 
 ## Project layout
 
+- `cloudflare.config.ts` — Worker name, compatibility date and settings.
 - `src/routes/` — file-based routes. `__root.tsx` holds the HTML shell, site
   header/footer and the default `<head>` tags. `robots[.]txt.ts` and
   `sitemap[.]xml.ts` are server routes.
@@ -32,14 +39,16 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/router.tsx` — router setup, including the error and 404 components.
 - `src/lib/seo.ts` — builds a page's title, description, Open Graph and Twitter
   tags for a route's `head()`.
+- `src/lib/site-origin.ts` — the origin the site is served from, taken from the
+  request, used for absolute share-image URLs. robots.txt and the sitemap also
+  use the request's origin, so no site URL needs configuring.
 
 ## Environment variables
 
-| Variable                            | Used for                                                      |
-| ----------------------------------- | ------------------------------------------------------------- |
-| `NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID` | Google Tag Manager container ID (GTM is skipped when unset)   |
-| `VERCEL_PROJECT_PRODUCTION_URL`     | Set by Vercel; the site origin used in OG/Twitter image URLs, robots.txt and the sitemap |
+| Variable                     | Used for                                                    |
+| ---------------------------- | ----------------------------------------------------------- |
+| `VITE_GOOGLE_TAG_MANAGER_ID` | Google Tag Manager container ID (GTM is skipped when unset) |
 
-Both are read at build time. The `NEXT_PUBLIC_` prefix is kept from the
-Next.js version (see `envPrefix` in `vite.config.ts`); new client-side
-variables can use `VITE_`.
+It is inlined at build time, so set it where the build runs: in a `.env` file
+for `bun run deploy` from your machine (`.env*` files are gitignored), or in
+the build settings if you deploy with Workers Builds.

@@ -1,35 +1,40 @@
 import { PropsWithChildren } from "react"
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
-import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/react"
 
 import { ThemeProvider } from "@gmana/react/theme-provider"
 
-import { baseUrl } from "@/lib/base-url"
 import { googleTagManagerScript } from "@/lib/google-tag-manager"
 import { seo } from "@/lib/seo"
+import { getSiteOrigin } from "@/lib/site-origin"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import appCss from "@/styles/globals.css?url"
 
-const gtmId = import.meta.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID
+const gtmId = import.meta.env.VITE_GOOGLE_TAG_MANAGER_ID
 
 // The share images and icons were Next.js file conventions
 // (app/opengraph-image.png, app/twitter-image.png, app/icon.png,
 // app/apple-icon.png). They now live in public/ and are declared here.
 export const Route = createRootRoute({
-  head: () => ({
+  loader: () => ({ origin: getSiteOrigin() }),
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       ...seo({}),
       { name: "robots", content: "index, follow" },
-      { property: "og:image", content: `${baseUrl}/opengraph-image.png` },
+      {
+        property: "og:image",
+        content: `${loaderData?.origin}/opengraph-image.png`,
+      },
       { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1917" },
       { property: "og:image:height", content: "693" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${baseUrl}/twitter-image.png` },
+      {
+        name: "twitter:image",
+        content: `${loaderData?.origin}/twitter-image.png`,
+      },
       { name: "twitter:image:type", content: "image/png" },
       { name: "twitter:image:width", content: "1917" },
       { name: "twitter:image:height", content: "693" },
@@ -61,8 +66,6 @@ function RootDocument({ children }: PropsWithChildren) {
           <main className="min-h-screen py-14">{children}</main>
           <SiteFooter />
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
         <Scripts />
       </body>
     </html>

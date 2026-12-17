@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { baseUrl } from "@/lib/base-url"
-
 const routes = ["", "/about", "/contact", "/privacy", "/terms"]
 
 // Rendered per request, like the Next.js version (`dynamic = "force-dynamic"`),
-// so <lastmod> is the time of the request.
+// so <lastmod> is the time of the request. The origin comes from the request.
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: () => {
+      GET: ({ request }) => {
+        const origin = new URL(request.url).origin
         const lastModified = new Date().toISOString()
         const urls = routes.map(
           (route) =>
-            `<url>\n<loc>${baseUrl}${route}</loc>\n<lastmod>${lastModified}</lastmod>\n</url>`
+            `<url>\n<loc>${origin}${route}</loc>\n<lastmod>${lastModified}</lastmod>\n</url>`
         )
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,

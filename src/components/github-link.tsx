@@ -29,8 +29,8 @@ function StarsCount() {
         const response = await fetch(
           "https://api.github.com/repos/sun-sreng/kcdi"
         )
-        const data = await response.json()
-        setStars(data.stargazers_count)
+        const data = (await response.json()) as { stargazers_count?: number }
+        setStars(data.stargazers_count ?? null)
       } catch (error) {
         console.error("Failed to fetch stars:", error)
       } finally {
