@@ -39,20 +39,16 @@
         "elementNamePattern": ["@/config/**"]
       },
       {
-        "groupName": "alias-lib",
-        "elementNamePattern": ["@/lib/**"]
+        "groupName": "alias-infrastructure",
+        "elementNamePattern": ["@/infrastructure/**"]
       },
       {
-        "groupName": "alias-hooks",
-        "elementNamePattern": ["@/hooks/**"]
+        "groupName": "alias-shared",
+        "elementNamePattern": ["@/shared/**"]
       },
       {
-        "groupName": "alias-components-ui",
-        "elementNamePattern": ["@/components/ui/**"]
-      },
-      {
-        "groupName": "alias-components",
-        "elementNamePattern": ["@/components/**"]
+        "groupName": "alias-modules",
+        "elementNamePattern": ["@/modules", "@/modules/**"]
       },
       {
         "groupName": "alias-registry",
@@ -86,10 +82,9 @@
       "types",
       "alias-types",
       "alias-config",
-      "alias-lib",
-      "alias-hooks",
-      "alias-components-ui",
-      "alias-components",
+      "alias-infrastructure",
+      "alias-shared",
+      "alias-modules",
       "alias-registry",
       "alias-styles",
       "alias-app",

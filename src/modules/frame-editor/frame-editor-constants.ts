@@ -1,12 +1,4 @@
-export interface Frame {
-  id: string
-  name: string
-  imageSrc?: string
-  gradient?: {
-    type: "linear" | "radial"
-    stops: { offset: number; color: string }[]
-  }
-}
+import type { Frame } from "./frame-editor-type"
 
 export const frames: Frame[] = [
   {
@@ -56,20 +48,21 @@ export const frames: Frame[] = [
   },
 ]
 
-export const createGradient = (ctx: CanvasRenderingContext2D, frame: Frame, size: number) => {
-  if (!frame.gradient) return null
+/** Side length, in pixels, of the exported profile picture. */
+export const CANVAS_SIZE = 500
+/** Inner edge of the frame ring on the export canvas, as a fraction of the radius. */
+export const CANVAS_INNER_RADIUS_RATIO = 0.9
 
-  let gradient: CanvasGradient
-  if (frame.gradient.type === "radial") {
-    const r = size / 2
-    gradient = ctx.createRadialGradient(r, r, r * 0.9, r, r, r)
-  } else {
-    gradient = ctx.createLinearGradient(0, 0, size, size)
-  }
+/** Side length, in pixels, of a frame thumbnail in the selector. */
+export const PREVIEW_SIZE = 80
+/** Inner edge of the frame ring on a thumbnail, as a fraction of the radius. */
+export const PREVIEW_INNER_RADIUS_RATIO = 0.8
+export const PREVIEW_PLACEHOLDER_COLOR = "#e5e7eb"
 
-  frame.gradient.stops.forEach((stop) => {
-    gradient.addColorStop(stop.offset, stop.color)
-  })
+export const MIN_SCALE = 0.2
+export const MAX_SCALE = 3
+export const SCALE_STEP = 0.01
+/** Scale change per pixel of wheel delta. */
+export const WHEEL_ZOOM_FACTOR = 0.001
 
-  return gradient
-}
+export const MOBILE_USER_AGENT_PATTERN = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i

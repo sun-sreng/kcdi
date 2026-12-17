@@ -1,7 +1,7 @@
 import { useCallback } from "react"
 
-import { SocialPlatform } from "./share.types"
-import { buildShareUrl, openShareWindow } from "./share.utils"
+import { SocialPlatform } from "./social-share-type"
+import { buildShareUrl, openShareWindow } from "./social-share-utils"
 
 interface UseShareProps {
   url: string

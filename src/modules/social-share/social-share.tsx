@@ -1,9 +1,9 @@
 import { cn } from "@gmana/utils"
 
-import { ShareButton } from "./share-button"
-import { SHARE_CONFIGS } from "./share.config"
-import type { ShareProps } from "./share.types"
-import { useShare } from "./use-share"
+import { ShareButton } from "./social-share-button"
+import { SHARE_CONFIGS } from "./social-share-constants"
+import { useShare } from "./social-share-hooks"
+import type { ShareProps } from "./social-share-type"
 
 export const SocialShare: React.FC<ShareProps> = ({
   url = typeof window !== "undefined" ? window.location.href : "",

@@ -1,7 +1,7 @@
 import { ComponentType } from "react"
 import { Facebook, Linkedin, Send, Share, Twitter } from "lucide-react"
 
-import { IconProps } from "./share.types"
+import { IconProps } from "./social-share-type"
 
 export const ShareIcon: ComponentType<IconProps> = ({ className, size }) => <Share className={className} size={size} />
 export const FacebookIcon: ComponentType<IconProps> = ({ className, size }) => <Facebook className={className} size={size} />

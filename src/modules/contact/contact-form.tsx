@@ -7,13 +7,11 @@ import { Input } from "@gmana/react/input"
 import { Label } from "@gmana/react/label"
 import { Textarea } from "@gmana/react/textarea"
 
+import { INITIAL_CONTACT_FORM_VALUES } from "./contact-constants"
+import type { ContactFormValues } from "./contact-type"
+
 export function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  })
+  const [formData, setFormData] = useState<ContactFormValues>(INITIAL_CONTACT_FORM_VALUES)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

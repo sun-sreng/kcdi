@@ -1,4 +1,4 @@
-import { SocialPlatform } from "./share.types"
+import { SocialPlatform } from "./social-share-type"
 
 interface ShareParams {
   url: string
