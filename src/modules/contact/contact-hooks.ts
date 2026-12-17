@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { revalidateLogic, useForm } from "@tanstack/react-form"
 
-import { CONTACT_SUBMIT_ERROR, INITIAL_CONTACT_FORM_VALUES } from "./contact-constants"
+import { CONTACT_SUBMIT_ERROR, CONTACT_TEXT_FIELDS, contactFieldId, INITIAL_CONTACT_FORM_VALUES } from "./contact-constants"
 import { submitContactMessage } from "./contact-fn"
 import { contactSchema } from "./contact-schema"
 
@@ -25,6 +25,12 @@ export function useContactForm() {
     listeners: {
       // Editing again clears the last "sent" or "couldn't send" message.
       onChange: () => setStatus("idle"),
+    },
+    // Move focus to the first field that needs fixing, so keyboard and
+    // screen reader users land on it (its error is linked via aria-describedby).
+    onSubmitInvalid: ({ formApi }) => {
+      const firstInvalid = CONTACT_TEXT_FIELDS.find((name) => (formApi.getFieldMeta(name)?.errors.length ?? 0) > 0)
+      if (firstInvalid) document.getElementById(contactFieldId(firstInvalid))?.focus()
     },
     onSubmit: async ({ value, formApi }) => {
       if (sendingRef.current) return

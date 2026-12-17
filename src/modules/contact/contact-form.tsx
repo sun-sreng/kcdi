@@ -7,33 +7,38 @@ import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field"
 import { Input } from "@/shared/components/ui/input"
 import { Textarea } from "@/shared/components/ui/textarea"
 
+import { contactFieldId, type ContactTextField } from "./contact-constants"
 import { useContactForm } from "./contact-hooks"
 
 type ContactForm = ReturnType<typeof useContactForm>["form"]
-type TextFieldName = "name" | "email" | "subject" | "message"
 
 interface TextFieldProps {
   form: ContactForm
-  name: TextFieldName
+  name: ContactTextField
   label: string
   placeholder: string
   type?: "text" | "email"
+  /** Lets browsers and assistive tech fill in known details (WCAG 1.3.5). */
+  autoComplete?: string
   multiline?: boolean
 }
 
 /** One labelled field with its own error, shown after the first send attempt. */
-function TextField({ form, name, label, placeholder, type = "text", multiline = false }: TextFieldProps) {
+function TextField({ form, name, label, placeholder, type = "text", autoComplete, multiline = false }: TextFieldProps) {
   return (
     <form.Field name={name}>
       {(field) => {
         const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
-        const errorId = `${name}-error`
+        const id = contactFieldId(name)
+        const errorId = `${id}-error`
         const controlProps = {
-          id: name,
+          id,
           name,
           placeholder,
+          autoComplete,
           value: field.state.value ?? "",
           onBlur: field.handleBlur,
+          // Announces "required"; the browser's own check is off (noValidate) so the schema's messages show instead.
           required: true,
           "aria-invalid": isInvalid,
           "aria-describedby": isInvalid ? errorId : undefined,
@@ -41,7 +46,7 @@ function TextField({ form, name, label, placeholder, type = "text", multiline = 
 
         return (
           <Field data-invalid={isInvalid} className="gap-2">
-            <FieldLabel htmlFor={name}>{label}</FieldLabel>
+            <FieldLabel htmlFor={id}>{label}</FieldLabel>
             {multiline ? (
               <Textarea {...controlProps} rows={6} onChange={(e) => field.handleChange(e.target.value)} />
             ) : (
@@ -70,9 +75,11 @@ export function ContactForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {/* method="post" so a native submit can never put the visitor's details in the URL. */}
+        {/* method="post" so a native submit can never put the visitor's details in the URL.
+            noValidate so the browser's tooltips don't block the submit and hide the schema's errors. */}
         <form
           method="post"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault()
             void form.handleSubmit()
@@ -80,8 +87,8 @@ export function ContactForm() {
           className="space-y-6"
         >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <TextField form={form} name="name" label="Name" placeholder="Your name" />
-            <TextField form={form} name="email" label="Email" type="email" placeholder="your.email@example.com" />
+            <TextField form={form} name="name" label="Name" autoComplete="name" placeholder="Your name" />
+            <TextField form={form} name="email" label="Email" type="email" autoComplete="email" placeholder="your.email@example.com" />
           </div>
 
           <TextField form={form} name="subject" label="Subject" placeholder="What is this about?" />
