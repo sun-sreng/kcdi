@@ -2,9 +2,9 @@ import { createServerFn } from "@tanstack/react-start"
 
 import { CONTACT_SUBMIT_ERROR } from "./contact-constants"
 import { contactSchema } from "./contact-schema"
-import { insertContactMessage } from "./contact.server"
+import { insertContactMessage, sendContactNotification } from "./contact.server"
 
-/** Validates and stores a message from the contact form. A public POST endpoint. */
+/** Validates, stores and emails a message from the contact form. A public POST endpoint. */
 export const submitContactMessage = createServerFn({ method: "POST" })
   .validator(contactSchema)
   .handler(async ({ data }) => {
@@ -16,6 +16,13 @@ export const submitContactMessage = createServerFn({ method: "POST" })
     } catch (error) {
       console.error("Failed to store contact message", error)
       throw new Error(CONTACT_SUBMIT_ERROR)
+    }
+
+    // The message is already stored, so a failed email is logged, not shown to the sender.
+    try {
+      await sendContactNotification(data)
+    } catch (error) {
+      console.error("Failed to email contact message", error)
     }
 
     return { ok: true as const }
