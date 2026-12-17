@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from "react"
 
-// Helper to get unified coordinates for mouse and touch events
 const getClientCoords = (e: React.MouseEvent | React.TouchEvent) => {
   if ("touches" in e) {
     return { x: e.touches[0].clientX, y: e.touches[0].clientY }
@@ -9,12 +8,11 @@ const getClientCoords = (e: React.MouseEvent | React.TouchEvent) => {
 }
 
 export const useCanvasPanZoom = () => {
-  // No longer needs canvasRef
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const [scale, setScale] = useState(1)
 
   const isDraggingRef = useRef(false)
-  // This ref will store the starting state of a drag operation
+
   const startDragPoint = useRef({
     mouseX: 0,
     mouseY: 0,
@@ -32,7 +30,7 @@ export const useCanvasPanZoom = () => {
     (e: React.MouseEvent | React.TouchEvent) => {
       isDraggingRef.current = true
       const coords = getClientCoords(e)
-      // Store the starting mouse position and the current offset
+
       startDragPoint.current = {
         mouseX: coords.x,
         mouseY: coords.y,
@@ -41,27 +39,26 @@ export const useCanvasPanZoom = () => {
       }
     },
     [offset]
-  ) // Depends on the current offset to store it correctly
+  )
 
   const onInteractionMove = useCallback((e: React.MouseEvent | React.TouchEvent) => {
     if (!isDraggingRef.current) return
 
-    e.preventDefault() // Prevent text selection during drag
+    e.preventDefault()
     cancelAnimationFrame(animationFrameId.current!)
 
     animationFrameId.current = requestAnimationFrame(() => {
       const coords = getClientCoords(e)
-      // Calculate the total distance the mouse has moved from the start
+
       const deltaX = coords.x - startDragPoint.current.mouseX
       const deltaY = coords.y - startDragPoint.current.mouseY
 
-      // The new offset is the original offset plus the total mouse movement
       setOffset({
         x: startDragPoint.current.offsetX + deltaX,
         y: startDragPoint.current.offsetY + deltaY,
       })
     })
-  }, []) // No dependencies needed as it only reads from refs
+  }, [])
 
   const onInteractionEnd = useCallback(() => {
     isDraggingRef.current = false

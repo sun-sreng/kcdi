@@ -10,7 +10,6 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-muted/30">
       <Container size="2xl" className="py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          {/* Brand Section */}
           <div className="md:col-span-2">
             <div className="mb-4 flex items-center gap-2">
               <KCDIIcon className="h-6 w-auto text-primary" />
@@ -27,7 +26,6 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="mb-4 font-semibold">Quick Links</h3>
             <ul className="space-y-2 text-sm">
@@ -49,7 +47,6 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Social Links */}
           <div>
             <h3 className="mb-4 font-semibold">Connect</h3>
             <div className="flex gap-3">
@@ -69,7 +66,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom Section */}
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row">
           <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} KCDI. All rights reserved.</p>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">

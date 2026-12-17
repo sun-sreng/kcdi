@@ -9,7 +9,6 @@ export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
-    // Next.js prefetched <Link> targets; preload on hover/focus instead.
     defaultPreload: "intent",
     defaultErrorComponent: DefaultCatchBoundary,
     defaultNotFoundComponent: NotFound,
