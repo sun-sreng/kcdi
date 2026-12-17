@@ -1,8 +1,8 @@
 import { Heart, Mail, MapPin, MessageSquare, Phone } from "lucide-react"
 
-import { Button } from "@gmana/react/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@gmana/react/card"
-import { Container } from "@gmana/react/container"
+import { Container } from "@/shared/components/container"
+import { Button } from "@/shared/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 import { ContactForm } from "./contact-form"
 

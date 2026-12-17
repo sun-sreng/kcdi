@@ -1,4 +1,4 @@
-import { cn } from "@gmana/utils"
+import { cn } from "@/shared/utils/cn"
 
 interface KCDIIconProps {
   className?: string

@@ -1,7 +1,7 @@
 import { Calendar, Eye, Lock, Shield, Users } from "lucide-react"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@gmana/react/card"
-import { Container } from "@gmana/react/container"
+import { Container } from "@/shared/components/container"
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 export function PrivacyPage() {
   return (

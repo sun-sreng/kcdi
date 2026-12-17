@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
-import { Container } from "@gmana/react/container"
+import { Container } from "@/shared/components/container"
 
 import { CanvasEditor } from "./frame-editor-canvas"
 import { frames } from "./frame-editor-constants"

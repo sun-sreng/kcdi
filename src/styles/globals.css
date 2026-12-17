@@ -1,7 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@source "../../node_modules/@gmana/react/dist/**/*.js";
-@import "../../node_modules/@gmana/react/dist/gmana.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -152,4 +150,11 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+}
+
+@layer base {
+  /* shadcn/ui components draw borders without a color class and expect this default. */
+  * {
+    @apply border-border;
+  }
 }

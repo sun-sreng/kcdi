@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import { Facebook, Github, Heart, Instagram, Twitter } from "lucide-react"
 
-import { Container } from "@gmana/react/container"
-
+import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons"
 
 export function SiteFooter() {

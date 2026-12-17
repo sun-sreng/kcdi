@@ -1,10 +1,9 @@
 import { Link } from "@tanstack/react-router"
 
-import { Container } from "@gmana/react/container"
-import { cn } from "@gmana/utils"
-
+import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons"
 import { useScroll } from "@/shared/hooks/use-scroll"
+import { cn } from "@/shared/utils/cn"
 
 import { Navigation } from "./navigation"
 

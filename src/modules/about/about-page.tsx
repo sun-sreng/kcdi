@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router"
 import { Download, Heart, Palette, Share2, Users } from "lucide-react"
 
-import { Button } from "@gmana/react/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@gmana/react/card"
-import { Container } from "@gmana/react/container"
-
+import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons"
+import { Button } from "@/shared/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 export function AboutPage() {
   return (
