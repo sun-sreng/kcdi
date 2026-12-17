@@ -32,7 +32,7 @@ Each phase is one branch and one PR, leaves the app working, and can be paused a
 - **DB client:** replace `src/infrastructure/d1.server.ts` with `src/infrastructure/db.server.ts`: `getDb()` returns `drizzle(env.DB)` (from `drizzle-orm/d1`). Still `.server.ts`, still only imported by server code.
 - **Insert:** `insertContactMessage()` becomes `getDb().insert(contactMessages).values({ name, email, subject, message })`.
 - **Config:** `drizzle.config.ts` with `dialect: "sqlite"`, `schema: "./src/modules/**/*-table.ts"`, `out: "./migrations"`. No credentials: drizzle-kit only _generates_ SQL; applying stays with `cf d1 migrations apply` (`db:migrate`, `db:migrate:remote` unchanged).
-- **Scripts:** add `db:generate` = `drizzle-kit generate`; `db:migration:new` stays for hand-written data migrations.
+- **Scripts:** add `db:generate` = `drizzle-kit generate`; `db:migration:new` becomes `drizzle-kit generate --custom --name`, so hand-written data migrations share Drizzle's numbering and journal.
 
 **Taking over the existing table (the one tricky part)**
 `drizzle-kit generate` starts from an empty history, so its first migration creates `contact_messages` again. Plan:
