@@ -11,9 +11,6 @@ import appCss from "@/styles/globals.css?url"
 
 const gtmId = import.meta.env.VITE_GOOGLE_TAG_MANAGER_ID
 
-// The share images and icons were Next.js file conventions
-// (app/opengraph-image.png, app/twitter-image.png, app/icon.png,
-// app/apple-icon.png). They now live in public/ and are declared here.
 export const Route = createRootRoute({
   loader: () => ({ origin: getSiteOrigin() }),
   head: ({ loaderData }) => ({
