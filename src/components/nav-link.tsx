@@ -17,7 +17,7 @@ export function NavLink({ to, children, className }: NavLinkProps) {
       to={to}
       className={cn(
         "group relative text-sm font-medium transition-colors",
-        "focus-visible:ring-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         isActive
           ? "text-primary"
           : "text-muted-foreground hover:text-foreground",
@@ -27,7 +27,7 @@ export function NavLink({ to, children, className }: NavLinkProps) {
       {children}
       <span
         className={cn(
-          "bg-primary absolute -bottom-1 left-0 h-0.5 transition-all duration-200 ease-in-out",
+          "absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-200 ease-in-out",
           isActive ? "w-full" : "w-0 group-hover:w-full"
         )}
       />

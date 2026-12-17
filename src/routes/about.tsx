@@ -31,10 +31,10 @@ function AboutPage() {
       {/* Hero Section */}
       <div className="mb-16 text-center">
         <div className="mb-4 flex items-center justify-center gap-2">
-          <h1 className="text-foreground text-4xl font-bold">About</h1>
-          <KCDIIcon className="text-primary h-7 w-auto" />
+          <h1 className="text-4xl font-bold text-foreground">About</h1>
+          <KCDIIcon className="h-7 w-auto text-primary" />
         </div>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-xl">
+        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
           Khmer Can Do It - Empowering Cambodian creativity through personalized
           profile frames
         </p>
@@ -49,7 +49,7 @@ function AboutPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground text-center leading-relaxed">
+          <p className="text-center leading-relaxed text-muted-foreground">
             KCDI is dedicated to providing Cambodians and Khmer communities
             worldwide with beautiful, customizable profile frames that celebrate
             our rich cultural heritage. Whether it&apos;s for special occasions,
@@ -65,7 +65,7 @@ function AboutPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
-              <Palette className="text-primary h-6 w-6" />
+              <Palette className="h-6 w-6 text-primary" />
               <CardTitle>Beautiful Frames</CardTitle>
             </div>
           </CardHeader>
@@ -80,7 +80,7 @@ function AboutPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
-              <Download className="text-primary h-6 w-6" />
+              <Download className="h-6 w-6 text-primary" />
               <CardTitle>Easy Download</CardTitle>
             </div>
           </CardHeader>
@@ -95,7 +95,7 @@ function AboutPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
-              <Share2 className="text-primary h-6 w-6" />
+              <Share2 className="h-6 w-6 text-primary" />
               <CardTitle>Share Proudly</CardTitle>
             </div>
           </CardHeader>
@@ -109,28 +109,28 @@ function AboutPage() {
       </div>
 
       {/* Cultural Celebration */}
-      <Card className="from-primary/5 to-accent/5 mb-12 bg-gradient-to-r">
+      <Card className="mb-12 bg-gradient-to-r from-primary/5 to-accent/5">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Celebrating Khmer Culture</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div>
-              <p className="text-muted-foreground mb-4 leading-relaxed">
+              <p className="mb-4 leading-relaxed text-muted-foreground">
                 Our frames feature designs inspired by traditional Khmer art,
                 important cultural celebrations, and modern Cambodian identity.
                 From Pchum Ben to Khmer New Year, from traditional patterns to
                 contemporary designs, we honor the diversity and beauty of
                 Cambodian culture.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="leading-relaxed text-muted-foreground">
                 Whether you&apos;re celebrating a birthday, graduation, or
                 simply want to show your Khmer pride, our frames help you
                 express your identity with style and dignity.
               </p>
             </div>
             <div className="text-center">
-              <div className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-4 py-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-primary">
                 <Heart className="h-5 w-5" />
                 <span className="font-medium">Made with Khmer Pride</span>
               </div>
@@ -149,13 +149,13 @@ function AboutPage() {
         </CardHeader>
         <CardContent>
           <div className="text-center">
-            <p className="text-muted-foreground mb-6">
+            <p className="mb-6 text-muted-foreground">
               Be part of a growing community of Khmer creators, artists, and
               cultural enthusiasts. Share your creations, get inspired by
               others, and help us build a platform that truly represents our
               community.
             </p>
-            <div className="text-muted-foreground flex items-center justify-center gap-4 text-sm">
+            <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
                 <span>Growing community</span>
@@ -171,12 +171,12 @@ function AboutPage() {
 
       {/* CTA Section */}
       <div className="text-center">
-        <Card className="bg-primary/5 border-primary/20">
+        <Card className="border-primary/20 bg-primary/5">
           <CardContent className="pt-8 pb-8">
-            <h3 className="text-foreground mb-4 text-2xl font-bold">
+            <h3 className="mb-4 text-2xl font-bold text-foreground">
               Ready to Create Your Profile Frame?
             </h3>
-            <p className="text-muted-foreground mb-6">
+            <p className="mb-6 text-muted-foreground">
               Start designing your personalized Khmer profile picture today
             </p>
             <Link to="/">

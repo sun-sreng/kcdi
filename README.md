@@ -24,7 +24,7 @@ pages in workerd, the same runtime as production.
 | `bun run cf-typegen` | Regenerate Worker types into `.cloudflare/types`                    |
 | `bun run typecheck`  | TypeScript check                                                    |
 | `bun run lint`       | Oxlint                                                              |
-| `bun run format`     | Prettier                                                            |
+| `bun run format`     | Oxfmt                                                               |
 
 Check a deploy without uploading it with `cf deploy --dry-run`.
 

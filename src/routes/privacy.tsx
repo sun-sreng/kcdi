@@ -22,14 +22,14 @@ function PrivacyPage() {
       {/* Header */}
       <div className="mb-12 text-center">
         <div className="mb-4 flex items-center justify-center gap-3">
-          <Shield className="text-primary h-8 w-8" />
-          <h1 className="text-foreground text-4xl font-bold">Privacy Policy</h1>
+          <Shield className="h-8 w-8 text-primary" />
+          <h1 className="text-4xl font-bold text-foreground">Privacy Policy</h1>
         </div>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-xl">
+        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
           Your privacy is important to us. This policy explains how we collect,
           use, and protect your information.
         </p>
-        <p className="text-muted-foreground mt-2 text-sm">
+        <p className="mt-2 text-sm text-muted-foreground">
           Last updated:{" "}
           {new Date().toLocaleDateString("en-US", {
             year: "numeric",
@@ -43,7 +43,7 @@ function PrivacyPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Eye className="text-primary h-6 w-6" />
+            <Eye className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Information We Collect</CardTitle>
           </div>
         </CardHeader>
@@ -80,7 +80,7 @@ function PrivacyPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Users className="text-primary h-6 w-6" />
+            <Users className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">
               How We Use Your Information
             </CardTitle>
@@ -122,7 +122,7 @@ function PrivacyPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Lock className="text-primary h-6 w-6" />
+            <Lock className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Data Protection</CardTitle>
           </div>
         </CardHeader>
@@ -160,12 +160,12 @@ function PrivacyPage() {
           <CardTitle className="text-2xl">Third-Party Services</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground mb-4">
+          <p className="mb-4 text-muted-foreground">
             We may use third-party services for analytics and performance
             monitoring. These services collect anonymous usage data and do not
             have access to your personal images.
           </p>
-          <div className="text-muted-foreground space-y-2 text-sm">
+          <div className="space-y-2 text-sm text-muted-foreground">
             <p>• Analytics services to understand platform usage</p>
             <p>• Performance monitoring to ensure service reliability</p>
             <p>• Content delivery networks for fast loading</p>
@@ -208,7 +208,7 @@ function PrivacyPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Calendar className="text-primary h-6 w-6" />
+            <Calendar className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Updates to This Policy</CardTitle>
           </div>
         </CardHeader>
@@ -228,11 +228,11 @@ function PrivacyPage() {
           <CardTitle className="text-2xl">Contact Us</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground mb-4">
+          <p className="mb-4 text-muted-foreground">
             If you have any questions about this privacy policy or our data
             practices, please contact us:
           </p>
-          <div className="text-muted-foreground space-y-2">
+          <div className="space-y-2 text-muted-foreground">
             <p>• Email: sun.sreng123@gmail.com</p>
             <p>• Website: https://kcdi.vercel.app</p>
             <p>• Address: Phnom Penh, Cambodia</p>

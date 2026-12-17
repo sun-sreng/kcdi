@@ -24,10 +24,10 @@ function ContactPage() {
       {/* Header */}
       <div className="mb-12 text-center">
         <div className="mb-4 flex items-center justify-center gap-3">
-          <MessageSquare className="text-primary h-8 w-8" />
-          <h1 className="text-foreground text-4xl font-bold">Contact Us</h1>
+          <MessageSquare className="h-8 w-8 text-primary" />
+          <h1 className="text-4xl font-bold text-foreground">Contact Us</h1>
         </div>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-xl">
+        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
           Have questions about KCDI? We&apos;d love to hear from you. Get in
           touch with our team.
         </p>
@@ -43,37 +43,37 @@ function ContactPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-2xl">
-                <Mail className="text-primary h-6 w-6" />
+                <Mail className="h-6 w-6 text-primary" />
                 Get in Touch
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
-                <Mail className="text-primary mt-0.5 h-5 w-5" />
+                <Mail className="mt-0.5 h-5 w-5 text-primary" />
                 <div>
                   <h3 className="font-semibold">Email</h3>
                   <p className="text-muted-foreground">
                     sun.sreng123@gmail.com
                   </p>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     We&apos;ll late to respond
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="text-primary mt-0.5 h-5 w-5" />
+                <Phone className="mt-0.5 h-5 w-5 text-primary" />
                 <div>
                   <h3 className="font-semibold">Phone</h3>
                   <p className="text-muted-foreground">+1 (555) 123-4567</p>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     Mon-Fri, 9AM-6PM PST
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="text-primary mt-0.5 h-5 w-5" />
+                <MapPin className="mt-0.5 h-5 w-5 text-primary" />
                 <div>
                   <h3 className="font-semibold">Address</h3>
                   <p className="text-muted-foreground">Phnom Penh, Cambodia</p>
@@ -91,41 +91,41 @@ function ContactPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
-                <div className="bg-muted/50 flex items-center gap-3 rounded-lg p-3">
-                  <div className="bg-primary h-2 w-2 rounded-full"></div>
+                <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+                  <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Technical Support</h4>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="text-sm text-muted-foreground">
                       Issues with frame creation or downloads
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-muted/50 flex items-center gap-3 rounded-lg p-3">
-                  <div className="bg-primary h-2 w-2 rounded-full"></div>
+                <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+                  <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Feature Requests</h4>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="text-sm text-muted-foreground">
                       Suggestions for new frames or features
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-muted/50 flex items-center gap-3 rounded-lg p-3">
-                  <div className="bg-primary h-2 w-2 rounded-full"></div>
+                <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+                  <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Cultural Inquiries</h4>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="text-sm text-muted-foreground">
                       Questions about Khmer cultural elements
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-muted/50 flex items-center gap-3 rounded-lg p-3">
-                  <div className="bg-primary h-2 w-2 rounded-full"></div>
+                <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+                  <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Partnership</h4>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="text-sm text-muted-foreground">
                       Collaboration opportunities
                     </p>
                   </div>
@@ -142,7 +142,7 @@ function ContactPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground mb-4">
+              <p className="mb-4 text-muted-foreground">
                 Check our FAQ section for quick answers to common questions
                 about using KCDI.
               </p>
@@ -156,12 +156,12 @@ function ContactPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-xl">
-                <Heart className="text-primary h-5 w-5" />
+                <Heart className="h-5 w-5 text-primary" />
                 Join Our Community
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground mb-4">
+              <p className="mb-4 text-muted-foreground">
                 Connect with fellow Khmer creators and stay updated on new
                 features and cultural celebrations.
               </p>

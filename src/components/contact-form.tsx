@@ -33,7 +33,7 @@ export function ContactForm() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-2xl">
-          <Send className="text-primary h-6 w-6" />
+          <Send className="h-6 w-6 text-primary" />
           Send us a Message
         </CardTitle>
       </CardHeader>
@@ -94,7 +94,7 @@ export function ContactForm() {
 
           <Button
             type="submit"
-            className="bg-primary hover:bg-primary/90 w-full"
+            className="w-full bg-primary hover:bg-primary/90"
             disabled
           >
             <Send className="mr-2 h-4 w-4" />

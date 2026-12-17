@@ -62,8 +62,8 @@ const ImageUploader = ({
           onDragLeave={() => setIsDragging(false)}
           onClick={() => fileInputRef.current?.click()}
         >
-          <Upload className="text-muted-foreground h-8 w-8 sm:h-10 sm:w-10" />
-          <p className="text-muted-foreground mt-2 text-center text-sm">
+          <Upload className="h-8 w-8 text-muted-foreground sm:h-10 sm:w-10" />
+          <p className="mt-2 text-center text-sm text-muted-foreground">
             Drop file or tap here
           </p>
         </div>
@@ -147,10 +147,10 @@ const FrameSelector = ({
               key={frame.id}
               onClick={() => onSelectFrame(frame)}
               className={cn(
-                "focus-visible:ring-ring flex touch-manipulation flex-col items-center gap-2 rounded-lg border p-2 text-center transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+                "flex touch-manipulation flex-col items-center gap-2 rounded-lg border p-2 text-center transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
                 selectedFrameId === frame.id
-                  ? "border-primary bg-primary/10 ring-primary/20 ring-2"
-                  : "border-border hover:bg-accent hover:border-primary/50 active:bg-accent/80 bg-transparent"
+                  ? "border-primary bg-primary/10 ring-2 ring-primary/20"
+                  : "border-border bg-transparent hover:border-primary/50 hover:bg-accent active:bg-accent/80"
               )}
             >
               <FramePreview frame={frame} />
@@ -200,7 +200,7 @@ const CanvasEditor = ({
             {...canvasProps}
           />
           {!userImage && (
-            <div className="text-muted-foreground pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-muted-foreground">
               <ImageIcon
                 size={40}
                 className="mb-2 opacity-50 sm:mb-3 sm:size-48"

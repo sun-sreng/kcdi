@@ -29,16 +29,16 @@ function TermsPage() {
       {/* Header */}
       <div className="mb-12 text-center">
         <div className="mb-4 flex items-center justify-center gap-3">
-          <FileText className="text-primary h-8 w-8" />
-          <h1 className="text-foreground text-4xl font-bold">
+          <FileText className="h-8 w-8 text-primary" />
+          <h1 className="text-4xl font-bold text-foreground">
             Terms of Service
           </h1>
         </div>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-xl">
+        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
           Please read these terms carefully before using our profile frame
           creation service.
         </p>
-        <p className="text-muted-foreground mt-2 text-sm">
+        <p className="mt-2 text-sm text-muted-foreground">
           Last updated:{" "}
           {new Date().toLocaleDateString("en-US", {
             year: "numeric",
@@ -52,7 +52,7 @@ function TermsPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <CheckCircle className="text-primary h-6 w-6" />
+            <CheckCircle className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Acceptance of Terms</CardTitle>
           </div>
         </CardHeader>
@@ -76,7 +76,7 @@ function TermsPage() {
             frames that celebrate Khmer culture and heritage. Our service allows
             users to:
           </p>
-          <div className="text-muted-foreground space-y-2">
+          <div className="space-y-2 text-muted-foreground">
             <p>• Upload and customize profile pictures with cultural frames</p>
             <p>• Download high-quality profile images</p>
             <p>• Access a collection of Khmer-inspired frame designs</p>
@@ -89,7 +89,7 @@ function TermsPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Users className="text-primary h-6 w-6" />
+            <Users className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">User Responsibilities</CardTitle>
           </div>
         </CardHeader>
@@ -126,7 +126,7 @@ function TermsPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Shield className="text-primary h-6 w-6" />
+            <Shield className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Intellectual Property</CardTitle>
           </div>
         </CardHeader>
@@ -166,12 +166,12 @@ function TermsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground mb-4">
+          <p className="mb-4 text-muted-foreground">
             Your privacy is important to us. Our data collection and usage
             practices are detailed in our Privacy Policy, which is incorporated
             into these terms by reference.
           </p>
-          <div className="text-muted-foreground space-y-2 text-sm">
+          <div className="space-y-2 text-sm text-muted-foreground">
             <p>• Images are processed locally in your browser</p>
             <p>• No personal photos are stored on our servers</p>
             <p>• Usage data is anonymized for service improvement</p>
@@ -186,15 +186,15 @@ function TermsPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <AlertTriangle className="text-primary h-6 w-6" />
+            <AlertTriangle className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Prohibited Uses</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-muted-foreground mb-4">
+          <p className="mb-4 text-muted-foreground">
             You may not use our service to:
           </p>
-          <div className="text-muted-foreground space-y-2 text-sm">
+          <div className="space-y-2 text-sm text-muted-foreground">
             <p>
               • Upload content that violates any applicable laws or regulations
             </p>
@@ -259,7 +259,7 @@ function TermsPage() {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <Calendar className="text-primary h-6 w-6" />
+            <Calendar className="h-6 w-6 text-primary" />
             <CardTitle className="text-2xl">Changes to Terms</CardTitle>
           </div>
         </CardHeader>
@@ -294,11 +294,11 @@ function TermsPage() {
           <CardTitle className="text-2xl">Contact Us</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground mb-4">
+          <p className="mb-4 text-muted-foreground">
             If you have any questions about these terms of service, please
             contact us:
           </p>
-          <div className="text-muted-foreground space-y-2">
+          <div className="space-y-2 text-muted-foreground">
             <p>• Email: sun.sreng123@gmail.com</p>
             <p>• Website: https://kcdi.vercel.app</p>
             <p>• Address: Phnom Penh, Cambodia</p>

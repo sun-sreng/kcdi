@@ -50,7 +50,7 @@ function StarsCount() {
   }
 
   return (
-    <span className="text-muted-foreground text-xs tabular-nums">
+    <span className="text-xs text-muted-foreground tabular-nums">
       {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars.toLocaleString()}
     </span>
   )

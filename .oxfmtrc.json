@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "semi": false,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles/globals.css",
+    "functions": ["cn", "clsx", "cva"]
+  },
+  "sortImports": {
+    "newlinesBetween": false,
+    "customGroups": [
+      { "groupName": "react", "elementNamePattern": ["react", "react/**"] },
+      { "groupName": "tanstack", "elementNamePattern": ["@tanstack/**"] },
+      { "groupName": "gmana", "elementNamePattern": ["@gmana/**"] },
+      { "groupName": "types", "elementNamePattern": ["types"] },
+      { "groupName": "alias-types", "elementNamePattern": ["@/types/**"] },
+      { "groupName": "alias-config", "elementNamePattern": ["@/config/**"] },
+      { "groupName": "alias-lib", "elementNamePattern": ["@/lib/**"] },
+      { "groupName": "alias-hooks", "elementNamePattern": ["@/hooks/**"] },
+      {
+        "groupName": "alias-components-ui",
+        "elementNamePattern": ["@/components/ui/**"]
+      },
+      {
+        "groupName": "alias-components",
+        "elementNamePattern": ["@/components/**"]
+      },
+      {
+        "groupName": "alias-registry",
+        "elementNamePattern": ["@/registry/**"]
+      },
+      { "groupName": "alias-styles", "elementNamePattern": ["@/styles/**"] },
+      { "groupName": "alias-app", "elementNamePattern": ["@/app/**"] },
+      { "groupName": "alias-www", "elementNamePattern": ["@/www/**"] }
+    ],
+    "groups": [
+      "builtin",
+      "react",
+      "tanstack",
+      ["external", "internal", "subpath", "unknown"],
+      { "newlinesBetween": true },
+      "gmana",
+      { "newlinesBetween": true },
+      "types",
+      "alias-types",
+      "alias-config",
+      "alias-lib",
+      "alias-hooks",
+      "alias-components-ui",
+      "alias-components",
+      "alias-registry",
+      "alias-styles",
+      "alias-app",
+      "alias-www",
+      { "newlinesBetween": true },
+      ["parent", "sibling", "index"]
+    ]
+  },
+  "ignorePatterns": ["src/routeTree.gen.ts", ".agents/", ".claude/"]
+}

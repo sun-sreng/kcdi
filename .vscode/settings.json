@@ -1,8 +1,4 @@
 {
-  "cSpell.words": [
-    "KCDI",
-    "Pchum",
-    "PRFVHZ",
-    "workerd"
-  ]
+  "cSpell.words": ["KCDI", "Pchum", "PRFVHZ", "workerd"],
+  "editor.defaultFormatter": "oxc.oxc-vscode"
 }
