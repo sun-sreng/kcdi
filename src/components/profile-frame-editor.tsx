@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Download, ImageIcon, Upload } from "lucide-react"
 
-// shadcn/ui components
 import { Button } from "@gmana/react/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@gmana/react/card"
 import { Container } from "@gmana/react/container"
@@ -10,8 +9,6 @@ import { cn } from "@gmana/utils"
 
 import { createGradient, Frame, frames } from "@/lib/frames"
 import { useCanvasPanZoom } from "@/hooks/use-canvas-pan-zoom"
-
-// #region Sub-components
 
 const ImageUploader = ({ onImageUpload }: { onImageUpload: (file: File) => void }) => {
   const [isDragging, setIsDragging] = useState(false)
@@ -72,13 +69,11 @@ const FramePreview = ({ frame }: { frame: Frame }) => {
     canvas.height = size
     ctx.clearRect(0, 0, size, size)
 
-    // Placeholder background
     ctx.beginPath()
     ctx.arc(outerRadius, outerRadius, innerRadius, 0, Math.PI * 2)
     ctx.fillStyle = "#e5e7eb"
     ctx.fill()
 
-    // Frame
     if (frame.imageSrc) {
       const img = new Image()
       img.onload = () => ctx.drawImage(img, 0, 0, size, size)
@@ -178,8 +173,6 @@ const CanvasEditor = ({
   )
 }
 
-// #endregion
-
 export function ProfileFrameEditor() {
   const [userImage, setUserImage] = useState<HTMLImageElement | null>(null)
   const [frameImage, setFrameImage] = useState<HTMLImageElement | null>(null)
@@ -227,17 +220,14 @@ export function ProfileFrameEditor() {
     canvas.height = size
     ctx.clearRect(0, 0, size, size)
 
-    // --- Master Clip Start ---
     ctx.save()
     ctx.beginPath()
     ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2)
     ctx.clip()
 
-    // Define radii for the inner components
     const outerRadius = size / 2
     const innerRadius = outerRadius * 0.9
 
-    // --- Step 1: Draw the user's image inside the inner circle ---
     if (userImage) {
       ctx.save()
       ctx.beginPath()
@@ -263,7 +253,6 @@ export function ProfileFrameEditor() {
       ctx.restore()
     }
 
-    // --- Step 2: Draw the frame ---
     if (frameImage) {
       ctx.drawImage(frameImage, 0, 0, size, size)
     } else if (selectedFrame.gradient) {
@@ -277,7 +266,6 @@ export function ProfileFrameEditor() {
       }
     }
 
-    // --- Master Clip End ---
     ctx.restore()
   }, [userImage, frameImage, selectedFrame, offset, scale])
 
@@ -289,9 +277,7 @@ export function ProfileFrameEditor() {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    // For mobile devices, we need to handle the download differently
     if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-      // On mobile, open in new tab for better compatibility
       const dataUrl = canvas.toDataURL("image/png", 1.0)
       const newWindow = window.open()
       if (newWindow) {
@@ -309,7 +295,6 @@ export function ProfileFrameEditor() {
         `)
       }
     } else {
-      // Desktop download
       const link = document.createElement("a")
       link.download = `profile-${selectedFrame.id}.png`
       link.href = canvas.toDataURL("image/png", 1.0)
