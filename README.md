@@ -27,6 +27,7 @@ pages in workerd, the same runtime as production.
 | `bun run db:migrate`              | Apply pending migrations to the local D1 database                   |
 | `bun run db:migrate:remote`       | Apply pending migrations to the production D1 database              |
 | `bun run typecheck`               | TypeScript check                                                    |
+| `bun run test`                    | Unit tests (Vitest); `bun run test:watch` reruns them on change     |
 | `bun run lint`                    | Oxlint                                                              |
 | `bun run format`                  | Oxfmt                                                               |
 
@@ -67,6 +68,11 @@ a `-fn.ts` for `createServerFn` server functions when a module needs them; put
 server-only code (database, secrets)
 in `.server.ts` files, which are kept out of the client bundle. Only create
 the files a module needs.
+
+Tests sit next to the file they test, named after it with `.test.ts`
+(`contact-schema.test.ts`). They are unit tests for pure logic and run in
+Node; code that needs the browser, the Workers runtime or D1 is checked in
+the running app.
 
 - Import a module only through its `index.ts` (`@/modules/frame-editor`),
   never its internal files. Inside a module, use relative imports.
