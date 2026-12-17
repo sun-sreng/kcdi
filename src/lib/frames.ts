@@ -56,11 +56,7 @@ export const frames: Frame[] = [
   },
 ]
 
-export const createGradient = (
-  ctx: CanvasRenderingContext2D,
-  frame: Frame,
-  size: number
-) => {
+export const createGradient = (ctx: CanvasRenderingContext2D, frame: Frame, size: number) => {
   if (!frame.gradient) return null
 
   let gradient: CanvasGradient

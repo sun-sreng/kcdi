@@ -17,9 +17,7 @@ export function SiteFooter() {
               <span className="text-lg font-bold">KCDI</span>
             </div>
             <p className="mb-4 max-w-md text-muted-foreground">
-              Khmer Can Do It - Empowering Cambodian creativity through
-              personalized profile frames. Celebrate your Khmer heritage with
-              beautiful, customizable designs.
+              Khmer Can Do It - Empowering Cambodian creativity through personalized profile frames. Celebrate your Khmer heritage with beautiful, customizable designs.
             </p>
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
@@ -34,26 +32,17 @@ export function SiteFooter() {
             <h3 className="mb-4 font-semibold">Quick Links</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link
-                  to="/"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
+                <Link to="/" className="text-muted-foreground transition-colors hover:text-foreground">
                   Home
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/about"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
+                <Link to="/about" className="text-muted-foreground transition-colors hover:text-foreground">
                   About
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/contact"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
+                <Link to="/contact" className="text-muted-foreground transition-colors hover:text-foreground">
                   Contact
                 </Link>
               </li>
@@ -64,32 +53,16 @@ export function SiteFooter() {
           <div>
             <h3 className="mb-4 font-semibold">Connect</h3>
             <div className="flex gap-3">
-              <a
-                href="https://facebook.com"
-                className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80"
-                aria-label="Facebook"
-              >
+              <a href="https://facebook.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="Facebook">
                 <Facebook className="h-4 w-4" />
               </a>
-              <a
-                href="https://instagram.com"
-                className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80"
-                aria-label="Instagram"
-              >
+              <a href="https://instagram.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="Instagram">
                 <Instagram className="h-4 w-4" />
               </a>
-              <a
-                href="https://twitter.com"
-                className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80"
-                aria-label="Twitter"
-              >
+              <a href="https://twitter.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="Twitter">
                 <Twitter className="h-4 w-4" />
               </a>
-              <a
-                href="https://github.com"
-                className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80"
-                aria-label="GitHub"
-              >
+              <a href="https://github.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="GitHub">
                 <Github className="h-4 w-4" />
               </a>
             </div>
@@ -98,20 +71,12 @@ export function SiteFooter() {
 
         {/* Bottom Section */}
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} KCDI. All rights reserved.
-          </p>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} KCDI. All rights reserved.</p>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <Link
-              to="/privacy"
-              className="transition-colors hover:text-foreground"
-            >
+            <Link to="/privacy" className="transition-colors hover:text-foreground">
               Privacy Policy
             </Link>
-            <Link
-              to="/terms"
-              className="transition-colors hover:text-foreground"
-            >
+            <Link to="/terms" className="transition-colors hover:text-foreground">
               Terms of Service
             </Link>
           </div>

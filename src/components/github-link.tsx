@@ -7,11 +7,7 @@ import { Skeleton } from "@gmana/react/skeleton"
 export function GitHubLink() {
   return (
     <Button asChild size="sm" variant="ghost" className="h-8 shadow-none">
-      <a
-        href="https://github.com/sun-sreng/kcdi"
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a href="https://github.com/sun-sreng/kcdi" target="_blank" rel="noreferrer">
         <Icons.gitHub />
         <StarsCount />
       </a>
@@ -26,9 +22,7 @@ function StarsCount() {
   useEffect(() => {
     async function fetchStars() {
       try {
-        const response = await fetch(
-          "https://api.github.com/repos/sun-sreng/kcdi"
-        )
+        const response = await fetch("https://api.github.com/repos/sun-sreng/kcdi")
         const data = (await response.json()) as { stargazers_count?: number }
         setStars(data.stargazers_count ?? null)
       } catch (error) {
@@ -49,9 +43,5 @@ function StarsCount() {
     return null
   }
 
-  return (
-    <span className="text-xs text-muted-foreground tabular-nums">
-      {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars.toLocaleString()}
-    </span>
-  )
+  return <span className="text-xs text-muted-foreground tabular-nums">{stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars.toLocaleString()}</span>
 }

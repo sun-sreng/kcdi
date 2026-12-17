@@ -43,28 +43,25 @@ export const useCanvasPanZoom = () => {
     [offset]
   ) // Depends on the current offset to store it correctly
 
-  const onInteractionMove = useCallback(
-    (e: React.MouseEvent | React.TouchEvent) => {
-      if (!isDraggingRef.current) return
+  const onInteractionMove = useCallback((e: React.MouseEvent | React.TouchEvent) => {
+    if (!isDraggingRef.current) return
 
-      e.preventDefault() // Prevent text selection during drag
-      cancelAnimationFrame(animationFrameId.current!)
+    e.preventDefault() // Prevent text selection during drag
+    cancelAnimationFrame(animationFrameId.current!)
 
-      animationFrameId.current = requestAnimationFrame(() => {
-        const coords = getClientCoords(e)
-        // Calculate the total distance the mouse has moved from the start
-        const deltaX = coords.x - startDragPoint.current.mouseX
-        const deltaY = coords.y - startDragPoint.current.mouseY
+    animationFrameId.current = requestAnimationFrame(() => {
+      const coords = getClientCoords(e)
+      // Calculate the total distance the mouse has moved from the start
+      const deltaX = coords.x - startDragPoint.current.mouseX
+      const deltaY = coords.y - startDragPoint.current.mouseY
 
-        // The new offset is the original offset plus the total mouse movement
-        setOffset({
-          x: startDragPoint.current.offsetX + deltaX,
-          y: startDragPoint.current.offsetY + deltaY,
-        })
+      // The new offset is the original offset plus the total mouse movement
+      setOffset({
+        x: startDragPoint.current.offsetX + deltaX,
+        y: startDragPoint.current.offsetY + deltaY,
       })
-    },
-    []
-  ) // No dependencies needed as it only reads from refs
+    })
+  }, []) // No dependencies needed as it only reads from refs
 
   const onInteractionEnd = useCallback(() => {
     isDraggingRef.current = false

@@ -27,10 +27,7 @@ function ContactPage() {
           <MessageSquare className="h-8 w-8 text-primary" />
           <h1 className="text-4xl font-bold text-foreground">Contact Us</h1>
         </div>
-        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
-          Have questions about KCDI? We&apos;d love to hear from you. Get in
-          touch with our team.
-        </p>
+        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">Have questions about KCDI? We&apos;d love to hear from you. Get in touch with our team.</p>
       </div>
 
       <div className="grid gap-12 lg:grid-cols-2">
@@ -52,12 +49,8 @@ function ContactPage() {
                 <Mail className="mt-0.5 h-5 w-5 text-primary" />
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <p className="text-muted-foreground">
-                    sun.sreng123@gmail.com
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    We&apos;ll late to respond
-                  </p>
+                  <p className="text-muted-foreground">sun.sreng123@gmail.com</p>
+                  <p className="text-sm text-muted-foreground">We&apos;ll late to respond</p>
                 </div>
               </div>
 
@@ -66,9 +59,7 @@ function ContactPage() {
                 <div>
                   <h3 className="font-semibold">Phone</h3>
                   <p className="text-muted-foreground">+1 (555) 123-4567</p>
-                  <p className="text-sm text-muted-foreground">
-                    Mon-Fri, 9AM-6PM PST
-                  </p>
+                  <p className="text-sm text-muted-foreground">Mon-Fri, 9AM-6PM PST</p>
                 </div>
               </div>
 
@@ -85,9 +76,7 @@ function ContactPage() {
           {/* Support Categories */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl">
-                What can we help you with?
-              </CardTitle>
+              <CardTitle className="text-xl">What can we help you with?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
@@ -95,9 +84,7 @@ function ContactPage() {
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Technical Support</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Issues with frame creation or downloads
-                    </p>
+                    <p className="text-sm text-muted-foreground">Issues with frame creation or downloads</p>
                   </div>
                 </div>
 
@@ -105,9 +92,7 @@ function ContactPage() {
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Feature Requests</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Suggestions for new frames or features
-                    </p>
+                    <p className="text-sm text-muted-foreground">Suggestions for new frames or features</p>
                   </div>
                 </div>
 
@@ -115,9 +100,7 @@ function ContactPage() {
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Cultural Inquiries</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Questions about Khmer cultural elements
-                    </p>
+                    <p className="text-sm text-muted-foreground">Questions about Khmer cultural elements</p>
                   </div>
                 </div>
 
@@ -125,9 +108,7 @@ function ContactPage() {
                   <div className="h-2 w-2 rounded-full bg-primary"></div>
                   <div>
                     <h4 className="font-medium">Partnership</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Collaboration opportunities
-                    </p>
+                    <p className="text-sm text-muted-foreground">Collaboration opportunities</p>
                   </div>
                 </div>
               </div>
@@ -137,15 +118,10 @@ function ContactPage() {
           {/* FAQ Link */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl">
-                Frequently Asked Questions
-              </CardTitle>
+              <CardTitle className="text-xl">Frequently Asked Questions</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="mb-4 text-muted-foreground">
-                Check our FAQ section for quick answers to common questions
-                about using KCDI.
-              </p>
+              <p className="mb-4 text-muted-foreground">Check our FAQ section for quick answers to common questions about using KCDI.</p>
               <Button variant="outline" className="w-full">
                 View FAQ
               </Button>
@@ -161,10 +137,7 @@ function ContactPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="mb-4 text-muted-foreground">
-                Connect with fellow Khmer creators and stay updated on new
-                features and cultural celebrations.
-              </p>
+              <p className="mb-4 text-muted-foreground">Connect with fellow Khmer creators and stay updated on new features and cultural celebrations.</p>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" className="flex-1">
                   Facebook
@@ -184,9 +157,7 @@ function ContactPage() {
           <div className="text-center">
             <h3 className="mb-2 text-lg font-semibold">Our Response Time</h3>
             <p className="text-muted-foreground">
-              We typically respond to all inquiries within 24 hours during
-              business days. For urgent technical issues, please include
-              &quot;URGENT&quot; in your subject line.
+              We typically respond to all inquiries within 24 hours during business days. For urgent technical issues, please include &quot;URGENT&quot; in your subject line.
             </p>
           </div>
         </CardContent>

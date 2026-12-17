@@ -10,13 +10,7 @@
     "browser": true,
     "node": true
   },
-  "ignorePatterns": [
-    "dist/",
-    ".tanstack/",
-    ".wrangler/",
-    ".cloudflare/",
-    "src/routeTree.gen.ts"
-  ],
+  "ignorePatterns": ["dist/", ".tanstack/", ".wrangler/", ".cloudflare/", "src/routeTree.gen.ts"],
   "rules": {
     "constructor-super": "error",
     "for-direction": "error",
@@ -128,5 +122,8 @@
         "prefer-spread": "error"
       }
     }
-  ]
+  ],
+  "options": {
+    "reportUnusedDisableDirectives": "error" // or "off" or "warn"
+  }
 }

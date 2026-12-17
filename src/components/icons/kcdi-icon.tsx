@@ -7,12 +7,7 @@ interface KCDIIconProps {
 
 export function KCDIIcon({ className }: KCDIIconProps) {
   return (
-    <svg
-      viewBox="0 0 221 71"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={cn("inline-block", className)}
-    >
+    <svg viewBox="0 0 221 71" fill="none" xmlns="http://www.w3.org/2000/svg" className={cn("inline-block", className)}>
       <path
         d="M55.744 70H39.232L21.28 41.104L15.136 45.52V70H0.64V1.456H15.136V32.848C16.096 31.504 17.056 30.16 18.016 28.816C18.976 27.472 19.936 26.128 20.896 24.784L39.424 1.456H55.552L31.648 31.792L55.744 70Z"
         fill="currentColor"
@@ -25,19 +20,9 @@ export function KCDIIcon({ className }: KCDIIconProps) {
         d="M180.472 35.056C180.472 42.736 179 49.168 176.056 54.352C173.112 59.536 168.824 63.44 163.192 66.064C157.624 68.688 150.904 70 143.032 70H123.64V1.456H145.144C152.312 1.456 158.52 2.736 163.768 5.296C169.08 7.856 173.176 11.632 176.056 16.624C179 21.552 180.472 27.696 180.472 35.056ZM165.4 35.44C165.4 30.384 164.664 26.224 163.192 22.96C161.72 19.696 159.512 17.296 156.568 15.76C153.688 14.16 150.136 13.36 145.912 13.36H138.136V58H144.376C151.48 58 156.76 56.112 160.216 52.336C163.672 48.56 165.4 42.928 165.4 35.44Z"
         fill="currentColor"
       />
-      <path
-        d="M220.335 70H189.135V61.744L197.487 57.904V13.552L189.135 9.712V1.456H220.335V9.712L211.983 13.552V57.904L220.335 61.744V70Z"
-        fill="currentColor"
-      />
+      <path d="M220.335 70H189.135V61.744L197.487 57.904V13.552L189.135 9.712V1.456H220.335V9.712L211.983 13.552V57.904L220.335 61.744V70Z" fill="currentColor" />
       <defs>
-        <linearGradient
-          id="kcdi-gradient"
-          x1="108"
-          y1="-17"
-          x2="108"
-          y2="83"
-          gradientUnits="userSpaceOnUse"
-        >
+        <linearGradient id="kcdi-gradient" x1="108" y1="-17" x2="108" y2="83" gradientUnits="userSpaceOnUse">
           <stop stopColor="#0000FF" />
           <stop offset="0.5" stopColor="white" />
           <stop offset="1" stopColor="#FF0000" />

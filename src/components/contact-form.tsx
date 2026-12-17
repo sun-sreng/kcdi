@@ -20,9 +20,7 @@ export function ContactForm() {
     console.log("Form submitted:", formData)
   }
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -42,61 +40,25 @@ export function ContactForm() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="name">Name</Label>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
+              <Input id="name" name="name" type="text" placeholder="Your name" value={formData.name} onChange={handleChange} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="your.email@example.com"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
+              <Input id="email" name="email" type="email" placeholder="your.email@example.com" value={formData.email} onChange={handleChange} required />
             </div>
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="subject">Subject</Label>
-            <Input
-              id="subject"
-              name="subject"
-              type="text"
-              placeholder="What is this about?"
-              value={formData.subject}
-              onChange={handleChange}
-              required
-            />
+            <Input id="subject" name="subject" type="text" placeholder="What is this about?" value={formData.subject} onChange={handleChange} required />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="message">Message</Label>
-            <Textarea
-              id="message"
-              name="message"
-              placeholder="Tell us more about your inquiry..."
-              rows={6}
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
+            <Textarea id="message" name="message" placeholder="Tell us more about your inquiry..." rows={6} value={formData.message} onChange={handleChange} required />
           </div>
 
-          <Button
-            type="submit"
-            className="w-full bg-primary hover:bg-primary/90"
-            disabled
-          >
+          <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled>
             <Send className="mr-2 h-4 w-4" />
             Send Message
           </Button>

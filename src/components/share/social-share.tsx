@@ -23,11 +23,7 @@ export const SocialShare: React.FC<ShareProps> = ({
   return (
     <div className={cn("flex w-full flex-wrap gap-2", className)}>
       {platforms.map((platform) => (
-        <ShareButton
-          key={platform}
-          config={SHARE_CONFIGS[platform]}
-          onClick={() => handleShare(platform)}
-        />
+        <ShareButton key={platform} config={SHARE_CONFIGS[platform]} onClick={() => handleShare(platform)} />
       ))}
     </div>
   )

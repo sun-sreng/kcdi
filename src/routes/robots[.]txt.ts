@@ -8,16 +8,7 @@ export const Route = createFileRoute("/robots.txt")({
       GET: ({ request }) => {
         const origin = new URL(request.url).origin
 
-        return new Response(
-          [
-            "User-Agent: *",
-            "",
-            `Host: ${origin}`,
-            `Sitemap: ${origin}/sitemap.xml`,
-            "",
-          ].join("\n"),
-          { headers: { "Content-Type": "text/plain" } }
-        )
+        return new Response(["User-Agent: *", "", `Host: ${origin}`, `Sitemap: ${origin}/sitemap.xml`, ""].join("\n"), { headers: { "Content-Type": "text/plain" } })
       },
     },
   },

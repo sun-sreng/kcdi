@@ -7,16 +7,8 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       ...seo({
-        description:
-          "Khmer can do it, from Cambodia, create your frame, your story",
-        keywords: [
-          "Khmer can do it",
-          "Khmer",
-          "Cambodia",
-          "Frame",
-          "Story",
-          "KCDI",
-        ],
+        description: "Khmer can do it, from Cambodia, create your frame, your story",
+        keywords: ["Khmer can do it", "Khmer", "Cambodia", "Frame", "Story", "KCDI"],
       }),
       { property: "og:type", content: "website" },
     ],
