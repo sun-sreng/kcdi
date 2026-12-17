@@ -13,7 +13,6 @@ export const submitContactMessage = createServerFn({ method: "POST" })
 
     try {
       await insertContactMessage(data)
-      console.log("Submit contact message successful")
     } catch (error) {
       console.error("Failed to store contact message", error)
       throw new Error(CONTACT_SUBMIT_ERROR)
