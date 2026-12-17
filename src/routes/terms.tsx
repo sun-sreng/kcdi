@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { seo } from "@/shared/utils/seo"
-import { TermsPage } from "@/modules/legal"
+import { TermsPage } from "@/modules/legal/terms-page"
 
 export const Route = createFileRoute("/terms")({
   head: () => ({

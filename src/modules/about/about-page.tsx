@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router"
 import { Download, Heart, Palette, Share2, Users } from "lucide-react"
 
 import { Container } from "@/shared/components/container"
-import { KCDIIcon } from "@/shared/components/icons"
+import { KCDIIcon } from "@/shared/components/icons/kcdi-icon"
 import { Button } from "@/shared/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 

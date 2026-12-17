@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { GitHubIcon } from "@/shared/components/icons"
+import { GitHubIcon } from "@/shared/components/icons/github-icon"
 import { Button } from "@/shared/components/ui/button"
 import { Skeleton } from "@/shared/components/ui/skeleton"
 

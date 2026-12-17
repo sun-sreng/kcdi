@@ -93,18 +93,7 @@
     "typescript/no-wrapper-object-types": "error",
     "typescript/prefer-as-const": "error",
     "typescript/prefer-namespace-keyword": "error",
-    "typescript/triple-slash-reference": "error",
-    "no-restricted-imports": [
-      "error",
-      {
-        "patterns": [
-          {
-            "group": ["@/modules/*/*"],
-            "message": "Import a module through its public index (@/modules/<name>), not its internal files."
-          }
-        ]
-      }
-    ]
+    "typescript/triple-slash-reference": "error"
   },
   "overrides": [
     {

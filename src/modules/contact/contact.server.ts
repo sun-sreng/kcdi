@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers"
 import { like } from "drizzle-orm"
 
 import { getDb } from "@/infrastructure/db.server"
-import { siteSettings } from "@/modules/settings"
+import { siteSettings } from "@/modules/settings/settings-table"
 
 import { type ContactContent, parseContactContent } from "./contact-content-schema"
 import { buildContactNotificationEmail } from "./contact-email"

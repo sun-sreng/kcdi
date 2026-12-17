@@ -74,14 +74,15 @@ Tests sit next to the file they test, named after it with `.test.ts`
 Node; code that needs the browser, the Workers runtime or D1 is checked in
 the running app.
 
-- Import a module only through its `index.ts` (`@/modules/frame-editor`),
-  never its internal files. Inside a module, use relative imports.
+- No `index.ts` barrels or re-exports: import from the file that defines the
+  name (`@/modules/frame-editor/frame-editor-page`). Inside a module, use
+  relative imports.
 - `shared/` and `infrastructure/` never import from `modules/`.
 - Code starts in the module that uses it; move it to `shared/` only when a
   second module needs it.
 
-`bun run lint` enforces the first two rules (`no-restricted-imports` in
-`.oxlintrc.json`).
+`bun run lint` enforces the `shared/` and `infrastructure/` rule
+(`no-restricted-imports` in `.oxlintrc.json`).
 
 ## Database (D1)
 

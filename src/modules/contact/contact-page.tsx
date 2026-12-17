@@ -26,7 +26,7 @@ export function ContactPage({ content }: { content: ContactContent }) {
         <p className="mx-auto max-w-2xl text-xl text-muted-foreground">{copy.intro}</p>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <ContactForm />
 
         <div className="space-y-3">

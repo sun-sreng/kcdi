@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { seo } from "@/shared/utils/seo"
-import { ContactPage, fetchContactContent } from "@/modules/contact"
+import { fetchContactContent } from "@/modules/contact/contact-fn"
+import { ContactPage } from "@/modules/contact/contact-page"
 
 export const Route = createFileRoute("/contact")({
   loader: () => fetchContactContent(),
