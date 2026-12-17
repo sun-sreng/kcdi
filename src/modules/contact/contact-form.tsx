@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { Send } from "lucide-react"
 
 import { Button } from "@gmana/react/button"
@@ -7,23 +6,11 @@ import { Input } from "@gmana/react/input"
 import { Label } from "@gmana/react/label"
 import { Textarea } from "@gmana/react/textarea"
 
-import { INITIAL_CONTACT_FORM_VALUES } from "./contact-constants"
-import type { ContactFormValues } from "./contact-type"
+import { useContactForm } from "./contact-hooks"
 
 export function ContactForm() {
-  const [formData, setFormData] = useState<ContactFormValues>(INITIAL_CONTACT_FORM_VALUES)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Form submitted:", formData)
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
+  const { values: formData, status, error, handleChange, handleSubmit } = useContactForm()
+  const isSubmitting = status === "submitting"
 
   return (
     <Card>
@@ -56,10 +43,24 @@ export function ContactForm() {
             <Textarea id="message" name="message" placeholder="Tell us more about your inquiry..." rows={6} value={formData.message} onChange={handleChange} required />
           </div>
 
-          <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled>
+          {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
+          <input name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+          <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={isSubmitting}>
             <Send className="mr-2 h-4 w-4" />
-            Send Message
+            {isSubmitting ? "Sending…" : "Send Message"}
           </Button>
+
+          {status === "success" && (
+            <p role="status" className="text-center text-sm text-primary">
+              Thanks, your message was sent.
+            </p>
+          )}
+          {status === "error" && error && (
+            <p role="alert" className="text-center text-sm text-destructive">
+              {error}
+            </p>
+          )}
         </form>
       </CardContent>
     </Card>

@@ -28,11 +28,11 @@ The contact form on `/contact` looks finished but does nothing: the submit butto
 
 ## Approaches
 
-| | Approach | Trade-off |
-|---|---|---|
-| **A (chosen)** | zod schema shared by form and server function, `createServerFn` + `.server.ts` insert, honeypot field | Adds `zod` (~13 kB gzipped client-side); solid, typed validation from one source |
-| B | Same, with a hand-written validator instead of zod | No dependency, but more code to maintain and weaker types |
-| C | A plus Cloudflare Turnstile | Real bot protection, but the owner must create a widget and add a site key and a secret; a third-party script on the page |
+|                | Approach                                                                                              | Trade-off                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **A (chosen)** | zod schema shared by form and server function, `createServerFn` + `.server.ts` insert, honeypot field | Adds `zod` (~13 kB gzipped client-side); solid, typed validation from one source                                          |
+| B              | Same, with a hand-written validator instead of zod                                                    | No dependency, but more code to maintain and weaker types                                                                 |
+| C              | A plus Cloudflare Turnstile                                                                           | Real bot protection, but the owner must create a widget and add a site key and a secret; a third-party script on the page |
 
 The user picked **A**.
 
@@ -55,14 +55,14 @@ Applied locally with `bun run db:migrate`. Applying to production (`bun run db:m
 
 **Files in `src/modules/contact/`** (following the module rules in the README):
 
-| File | Responsibility |
-|---|---|
-| `contact-schema.ts` | zod schema: each field trimmed and required; `email` a valid address; max lengths name 100, email 254, subject 200, message 5000; optional `website` honeypot string |
-| `contact-type.ts` | `ContactFormValues` inferred from the schema |
-| `contact.server.ts` | `insertContactMessage(values)`: a parameterised `INSERT` through `getDb()` |
-| `contact-fn.ts` | `submitContactMessage = createServerFn({ method: "POST" }).validator(contactSchema).handler(...)`: if `website` is filled, return success without storing; otherwise insert and return `{ ok: true }` |
-| `contact-hooks.ts` | `useContactForm()`: field values, status (`idle` / `submitting` / `success` / `error`), validates with the schema before sending, calls the server function, clears the form on success |
-| `contact-form.tsx` | UI only: fields, hidden honeypot input, button disabled while sending, status messages |
+| File                | Responsibility                                                                                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contact-schema.ts` | zod schema: each field trimmed and required; `email` a valid address; max lengths name 100, email 254, subject 200, message 5000; optional `website` honeypot string                                  |
+| `contact-type.ts`   | `ContactFormValues` inferred from the schema                                                                                                                                                          |
+| `contact.server.ts` | `insertContactMessage(values)`: a parameterised `INSERT` through `getDb()`                                                                                                                            |
+| `contact-fn.ts`     | `submitContactMessage = createServerFn({ method: "POST" }).validator(contactSchema).handler(...)`: if `website` is filled, return success without storing; otherwise insert and return `{ ok: true }` |
+| `contact-hooks.ts`  | `useContactForm()`: field values, status (`idle` / `submitting` / `success` / `error`), validates with the schema before sending, calls the server function, clears the form on success               |
+| `contact-form.tsx`  | UI only: fields, hidden honeypot input, button disabled while sending, status messages                                                                                                                |
 
 **Errors** — Invalid input shows the first validation message under the form. A server or database failure shows a generic "Couldn't send your message, please try again", keeps what the visitor typed, and logs the real error on the server only.
 

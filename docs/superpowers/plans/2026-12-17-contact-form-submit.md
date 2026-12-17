@@ -35,10 +35,12 @@
 ### Task 1: Table and dependency
 
 **Files:**
+
 - Create: `migrations/0001_create_contact_messages.sql` (via `bun run db:migration:new create_contact_messages`)
 - Modify: `package.json`, `bun.lock` (via `bun add zod`)
 
 **Interfaces:**
+
 - Produces: table `contact_messages(id, name, email, subject, message, created_at)` exactly as in the spec's SQL.
 
 - [ ] **Step 1:** Run `bun add zod`. Expected: `zod@4.x` in `dependencies`.
@@ -50,10 +52,12 @@
 ### Task 2: Schema and types
 
 **Files:**
+
 - Create: `src/modules/contact/contact-schema.ts`
 - Modify: `src/modules/contact/contact-type.ts`, `src/modules/contact/contact-constants.ts`
 
 **Interfaces:**
+
 - Produces: `contactSchema` (zod object: `name`, `email`, `subject`, `message` trimmed strings with the Global Constraints limits; `website: z.string().optional()`), `type ContactFormValues = z.input<typeof contactSchema>`, `type ContactMessage = z.output<typeof contactSchema>`. `INITIAL_CONTACT_FORM_VALUES` gains `website: ""`.
 
 - [ ] **Step 1:** Write `contactSchema`. Each required field is `z.string().trim().min(1, "<Field> is required").max(N, "<Field> must be at most N characters")`; email adds `.email("Enter a valid email address")` (zod 4 `z.email()` is also fine).
@@ -69,9 +73,11 @@
 ### Task 3: Server insert and server function
 
 **Files:**
+
 - Create: `src/modules/contact/contact.server.ts`, `src/modules/contact/contact-fn.ts`
 
 **Interfaces:**
+
 - Consumes: `contactSchema`, `ContactMessage` (Task 2); `getDb()` from `@/infrastructure/d1.server`.
 - Produces: `insertContactMessage(message: ContactMessage): Promise<void>`; `submitContactMessage` = `createServerFn({ method: "POST" }).validator(contactSchema).handler(...)` returning `{ ok: true }`.
 
@@ -84,10 +90,12 @@
 ### Task 4: Hook, form wiring, end-to-end check
 
 **Files:**
+
 - Create: `src/modules/contact/contact-hooks.ts`
 - Modify: `src/modules/contact/contact-form.tsx`
 
 **Interfaces:**
+
 - Consumes: `contactSchema`, `ContactFormValues`, `INITIAL_CONTACT_FORM_VALUES` (Task 2); `submitContactMessage` (Task 3).
 - Produces: `useContactForm(): { values: ContactFormValues; status: "idle" | "submitting" | "success" | "error"; error: string | null; handleChange(e): void; handleSubmit(e): Promise<void> }`.
 
