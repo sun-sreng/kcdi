@@ -93,9 +93,36 @@
     "typescript/no-wrapper-object-types": "error",
     "typescript/prefer-as-const": "error",
     "typescript/prefer-namespace-keyword": "error",
-    "typescript/triple-slash-reference": "error"
+    "typescript/triple-slash-reference": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@/modules/*/*"],
+            "message": "Import a module through its public index (@/modules/<name>), not its internal files."
+          }
+        ]
+      }
+    ]
   },
   "overrides": [
+    {
+      "files": ["src/shared/**", "src/infrastructure/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/modules", "@/modules/*", "@/modules/**"],
+                "message": "shared/ and infrastructure/ must not depend on business modules."
+              }
+            ]
+          }
+        ]
+      }
+    },
     {
       "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { seo } from "@/lib/seo"
-import { ProfileFrameEditor } from "@/components/profile-frame-editor"
+import { seo } from "@/shared/utils/seo"
+import { ProfileFrameEditor } from "@/modules/frame-editor"
 
 export const Route = createFileRoute("/")({
   head: () => ({

@@ -1,5 +1,5 @@
-import { ShareConfig } from "./share.types"
-import { FacebookIcon, LinkedinIcon, SendIcon, ShareIcon, TwitterIcon } from "./shared-icon"
+import { FacebookIcon, LinkedinIcon, SendIcon, ShareIcon, TwitterIcon } from "./social-share-icons"
+import { ShareConfig } from "./social-share-type"
 
 export const SHARE_CONFIGS: Record<string, ShareConfig> = {
   facebook: {

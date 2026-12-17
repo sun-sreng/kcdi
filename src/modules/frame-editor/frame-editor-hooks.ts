@@ -1,4 +1,8 @@
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+
+import { MAX_SCALE, MIN_SCALE, WHEEL_ZOOM_FACTOR } from "./frame-editor-constants"
+import type { Frame } from "./frame-editor-type"
+import { clampScale } from "./frame-editor-utils"
 
 const getClientCoords = (e: React.MouseEvent | React.TouchEvent) => {
   if ("touches" in e) {
@@ -67,8 +71,8 @@ export const useCanvasPanZoom = () => {
 
   const onWheel = useCallback((e: React.WheelEvent) => {
     e.preventDefault()
-    const delta = e.deltaY * -0.001
-    setScale((s) => Math.min(Math.max(0.2, s + delta), 3))
+    const delta = e.deltaY * -WHEEL_ZOOM_FACTOR
+    setScale((s) => clampScale(s + delta, MIN_SCALE, MAX_SCALE))
   }, [])
 
   return {
@@ -87,4 +91,22 @@ export const useCanvasPanZoom = () => {
       onWheel: onWheel,
     }),
   }
+}
+
+/** Loads the selected frame's overlay image; null for gradient-only frames. */
+export const useFrameImage = (frame: Frame) => {
+  const [frameImage, setFrameImage] = useState<HTMLImageElement | null>(null)
+
+  useEffect(() => {
+    if (frame.imageSrc) {
+      const img = new Image()
+      img.crossOrigin = "anonymous"
+      img.onload = () => setFrameImage(img)
+      img.src = frame.imageSrc
+    } else {
+      setFrameImage(null)
+    }
+  }, [frame])
+
+  return frameImage
 }

@@ -3,7 +3,7 @@ import { Facebook, Github, Heart, Instagram, Twitter } from "lucide-react"
 
 import { Container } from "@gmana/react/container"
 
-import { KCDIIcon } from "@/components/icons"
+import { KCDIIcon } from "@/shared/components/icons"
 
 export function SiteFooter() {
   return (

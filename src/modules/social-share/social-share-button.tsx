@@ -4,7 +4,7 @@ import { Button } from "@gmana/react/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@gmana/react/tooltip"
 import { cn } from "@gmana/utils"
 
-import type { ShareButtonProps } from "./share.types"
+import type { ShareButtonProps } from "./social-share-type"
 
 export const ShareButton: React.FC<ShareButtonProps> = ({ config, onClick, className = "" }) => {
   const { icon: Icon, label, color } = config

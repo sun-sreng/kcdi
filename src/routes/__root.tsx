@@ -3,11 +3,11 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
 
 import { ThemeProvider } from "@gmana/react/theme-provider"
 
-import { googleTagManagerScript } from "@/lib/google-tag-manager"
-import { seo } from "@/lib/seo"
-import { getSiteOrigin } from "@/lib/site-origin"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+import { googleTagManagerScript } from "@/infrastructure/google-tag-manager"
+import { getSiteOrigin } from "@/infrastructure/site-origin"
+import { SiteFooter } from "@/shared/components/layout/site-footer"
+import { SiteHeader } from "@/shared/components/layout/site-header"
+import { seo } from "@/shared/utils/seo"
 import appCss from "@/styles/globals.css?url"
 
 const gtmId = import.meta.env.VITE_GOOGLE_TAG_MANAGER_ID
