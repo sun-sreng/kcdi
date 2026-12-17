@@ -8,6 +8,20 @@
       "when": 1797493047595,
       "tag": "0000_create_contact_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797499562899,
+      "tag": "0001_create_site_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797499565612,
+      "tag": "0002_seed_contact_settings",
+      "breakpoints": true
     }
   ]
 }

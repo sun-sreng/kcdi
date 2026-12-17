@@ -75,8 +75,6 @@ export function ContactForm() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {/* method="post" so a native submit can never put the visitor's details in the URL.
-            noValidate so the browser's tooltips don't block the submit and hide the schema's errors. */}
         <form
           method="post"
           noValidate
@@ -84,7 +82,7 @@ export function ContactForm() {
             e.preventDefault()
             void form.handleSubmit()
           }}
-          className="space-y-6"
+          className="flex flex-col gap-3"
         >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <TextField form={form} name="name" label="Name" autoComplete="name" placeholder="Your name" />
