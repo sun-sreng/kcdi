@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start"
 
 import { CONTACT_SUBMIT_ERROR } from "./contact-constants"
 import { contactSchema } from "./contact-schema"
-import { insertContactMessage, sendContactNotification } from "./contact.server"
+import { getContactContent, insertContactMessage, sendContactNotification } from "./contact.server"
 
 /** Validates, stores and emails a message from the contact form. A public POST endpoint. */
 export const submitContactMessage = createServerFn({ method: "POST" })
@@ -27,3 +27,6 @@ export const submitContactMessage = createServerFn({ method: "POST" })
 
     return { ok: true as const }
   })
+
+/** The /contact page content (copy, channels, topics, social links) from D1. */
+export const fetchContactContent = createServerFn({ method: "GET" }).handler(() => getContactContent())
