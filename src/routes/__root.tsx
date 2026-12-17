@@ -62,7 +62,7 @@ function RootDocument({ children }: PropsWithChildren) {
       <body className="bg-background text-foreground antialiased">
         <ThemeProvider>
           <SiteHeader />
-          <main className="min-h-screen py-14">{children}</main>
+          <main className="min-h-screen py-5">{children}</main>
           <SiteFooter />
         </ThemeProvider>
         <Scripts />
