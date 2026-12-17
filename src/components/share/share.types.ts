@@ -5,12 +5,7 @@ export interface ShareConfig {
   label: string
 }
 
-export type SocialPlatform =
-  | "facebook"
-  | "twitter"
-  | "linkedin"
-  | "telegram"
-  | "native"
+export type SocialPlatform = "facebook" | "twitter" | "linkedin" | "telegram" | "native"
 
 export interface IconProps {
   className?: string

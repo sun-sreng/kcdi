@@ -1,0 +1,13 @@
+# Check out text files with LF on every OS, overriding core.autocrlf,
+# to match "endOfLine": "lf" in .oxfmtrc.json.
+* text=auto eol=lf
+
+# Never touch line endings in binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary

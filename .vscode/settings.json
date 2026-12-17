@@ -1,3 +1,13 @@
 {
-  "cSpell.words": ["KCDI", "Pchum", "PRFVHZ"]
+  "cSpell.words": [
+    "isnan",
+    "KCDI",
+    "nonconstructor",
+    "nonoctal",
+    "Pchum",
+    "PRFVHZ",
+    "workerd"
+  ],
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true
 }

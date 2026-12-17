@@ -1,18 +1,8 @@
-"use client"
-
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Download, ImageIcon, Upload } from "lucide-react"
 
-// shadcn/ui components
 import { Button } from "@gmana/react/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@gmana/react/card"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@gmana/react/card"
 import { Container } from "@gmana/react/container"
 import { Slider } from "@gmana/react/slider"
 import { cn } from "@gmana/utils"
@@ -20,13 +10,7 @@ import { cn } from "@gmana/utils"
 import { createGradient, Frame, frames } from "@/lib/frames"
 import { useCanvasPanZoom } from "@/hooks/use-canvas-pan-zoom"
 
-// #region Sub-components
-
-const ImageUploader = ({
-  onImageUpload,
-}: {
-  onImageUpload: (file: File) => void
-}) => {
+const ImageUploader = ({ onImageUpload }: { onImageUpload: (file: File) => void }) => {
   const [isDragging, setIsDragging] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -44,17 +28,13 @@ const ImageUploader = ({
     <Card>
       <CardHeader className="pb-4">
         <CardTitle className="text-lg">Upload Image</CardTitle>
-        <CardDescription>
-          Drag and drop your photo or tap to browse.
-        </CardDescription>
+        <CardDescription>Drag and drop your photo or tap to browse.</CardDescription>
       </CardHeader>
       <CardContent>
         <div
           className={cn(
             "flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 transition-colors sm:p-12",
-            isDragging
-              ? "border-primary bg-accent"
-              : "border-border hover:border-primary/50"
+            isDragging ? "border-primary bg-accent" : "border-border hover:border-primary/50"
           )}
           onDrop={handleDrop}
           onDragOver={(e) => {
@@ -64,18 +44,10 @@ const ImageUploader = ({
           onDragLeave={() => setIsDragging(false)}
           onClick={() => fileInputRef.current?.click()}
         >
-          <Upload className="text-muted-foreground h-8 w-8 sm:h-10 sm:w-10" />
-          <p className="text-muted-foreground mt-2 text-center text-sm">
-            Drop file or tap here
-          </p>
+          <Upload className="h-8 w-8 text-muted-foreground sm:h-10 sm:w-10" />
+          <p className="mt-2 text-center text-sm text-muted-foreground">Drop file or tap here</p>
         </div>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          onChange={handleFileChange}
-          className="hidden"
-        />
+        <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
       </CardContent>
     </Card>
   )
@@ -97,13 +69,11 @@ const FramePreview = ({ frame }: { frame: Frame }) => {
     canvas.height = size
     ctx.clearRect(0, 0, size, size)
 
-    // Placeholder background
     ctx.beginPath()
     ctx.arc(outerRadius, outerRadius, innerRadius, 0, Math.PI * 2)
     ctx.fillStyle = "#e5e7eb"
     ctx.fill()
 
-    // Frame
     if (frame.imageSrc) {
       const img = new Image()
       img.onload = () => ctx.drawImage(img, 0, 0, size, size)
@@ -119,28 +89,15 @@ const FramePreview = ({ frame }: { frame: Frame }) => {
     }
   }, [frame])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="h-12 w-12 rounded-full sm:h-14 sm:w-14"
-    />
-  )
+  return <canvas ref={canvasRef} className="h-12 w-12 rounded-full sm:h-14 sm:w-14" />
 }
 
-const FrameSelector = ({
-  selectedFrameId,
-  onSelectFrame,
-}: {
-  selectedFrameId: string
-  onSelectFrame: (frame: Frame) => void
-}) => {
+const FrameSelector = ({ selectedFrameId, onSelectFrame }: { selectedFrameId: string; onSelectFrame: (frame: Frame) => void }) => {
   return (
     <Card>
       <CardHeader className="pb-4">
         <CardTitle className="text-lg">Choose Frame</CardTitle>
-        <CardDescription>
-          Select a frame to apply to your profile picture.
-        </CardDescription>
+        <CardDescription>Select a frame to apply to your profile picture.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-4 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7">
@@ -149,16 +106,14 @@ const FrameSelector = ({
               key={frame.id}
               onClick={() => onSelectFrame(frame)}
               className={cn(
-                "focus-visible:ring-ring flex touch-manipulation flex-col items-center gap-2 rounded-lg border p-2 text-center transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+                "flex touch-manipulation flex-col items-center gap-2 rounded-lg border p-2 text-center transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
                 selectedFrameId === frame.id
-                  ? "border-primary bg-primary/10 ring-primary/20 ring-2"
-                  : "border-border hover:bg-accent hover:border-primary/50 active:bg-accent/80 bg-transparent"
+                  ? "border-primary bg-primary/10 ring-2 ring-primary/20"
+                  : "border-border bg-transparent hover:border-primary/50 hover:bg-accent active:bg-accent/80"
               )}
             >
               <FramePreview frame={frame} />
-              <span className="w-full truncate text-xs font-medium">
-                {frame.name}
-              </span>
+              <span className="w-full truncate text-xs font-medium">{frame.name}</span>
             </button>
           ))}
         </div>
@@ -187,26 +142,14 @@ const CanvasEditor = ({
     <Card className="flex flex-col">
       <CardHeader className="pb-4">
         <CardTitle className="text-lg">Preview & Adjust</CardTitle>
-        <CardDescription>
-          Drag to position and pinch or use the slider to zoom.
-        </CardDescription>
+        <CardDescription>Drag to position and pinch or use the slider to zoom.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-grow items-center justify-center p-4">
         <div className="relative aspect-square w-full max-w-[300px] sm:max-w-[350px]">
-          <canvas
-            ref={canvasProps.ref}
-            className={cn(
-              "h-full w-full touch-none rounded-full shadow-inner",
-              userImage ? "cursor-move" : "bg-muted"
-            )}
-            {...canvasProps}
-          />
+          <canvas ref={canvasProps.ref} className={cn("h-full w-full touch-none rounded-full shadow-inner", userImage ? "cursor-move" : "bg-muted")} {...canvasProps} />
           {!userImage && (
-            <div className="text-muted-foreground pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <ImageIcon
-                size={40}
-                className="mb-2 opacity-50 sm:mb-3 sm:size-48"
-              />
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-muted-foreground">
+              <ImageIcon size={40} className="mb-2 opacity-50 sm:mb-3 sm:size-48" />
             </div>
           )}
         </div>
@@ -218,14 +161,7 @@ const CanvasEditor = ({
               <span className="text-muted-foreground">Zoom</span>
               <span className="font-medium">{Math.round(scale * 100)}%</span>
             </div>
-            <Slider
-              value={[scale]}
-              onValueChange={(value) => setScale(value[0])}
-              min={0.2}
-              max={3}
-              step={0.01}
-              className="touch-manipulation"
-            />
+            <Slider value={[scale]} onValueChange={(value) => setScale(value[0])} min={0.2} max={3} step={0.01} className="touch-manipulation" />
           </div>
           <Button onClick={onDownload} size="lg" className="touch-manipulation">
             <Download className="mr-2 h-4 w-4" />
@@ -237,21 +173,13 @@ const CanvasEditor = ({
   )
 }
 
-// #endregion
-
 export function ProfileFrameEditor() {
   const [userImage, setUserImage] = useState<HTMLImageElement | null>(null)
   const [frameImage, setFrameImage] = useState<HTMLImageElement | null>(null)
   const [selectedFrame, setSelectedFrame] = useState<Frame>(frames[0])
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const {
-    offset,
-    scale,
-    setScale,
-    reset: resetPanZoom,
-    getCanvasProps,
-  } = useCanvasPanZoom()
+  const { offset, scale, setScale, reset: resetPanZoom, getCanvasProps } = useCanvasPanZoom()
 
   const handleImageUpload = (file: File) => {
     if (!file.type.startsWith("image/")) return
@@ -292,17 +220,14 @@ export function ProfileFrameEditor() {
     canvas.height = size
     ctx.clearRect(0, 0, size, size)
 
-    // --- Master Clip Start ---
     ctx.save()
     ctx.beginPath()
     ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2)
     ctx.clip()
 
-    // Define radii for the inner components
     const outerRadius = size / 2
     const innerRadius = outerRadius * 0.9
 
-    // --- Step 1: Draw the user's image inside the inner circle ---
     if (userImage) {
       ctx.save()
       ctx.beginPath()
@@ -328,7 +253,6 @@ export function ProfileFrameEditor() {
       ctx.restore()
     }
 
-    // --- Step 2: Draw the frame ---
     if (frameImage) {
       ctx.drawImage(frameImage, 0, 0, size, size)
     } else if (selectedFrame.gradient) {
@@ -342,7 +266,6 @@ export function ProfileFrameEditor() {
       }
     }
 
-    // --- Master Clip End ---
     ctx.restore()
   }, [userImage, frameImage, selectedFrame, offset, scale])
 
@@ -354,13 +277,7 @@ export function ProfileFrameEditor() {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    // For mobile devices, we need to handle the download differently
-    if (
-      /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent
-      )
-    ) {
-      // On mobile, open in new tab for better compatibility
+    if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
       const dataUrl = canvas.toDataURL("image/png", 1.0)
       const newWindow = window.open()
       if (newWindow) {
@@ -378,7 +295,6 @@ export function ProfileFrameEditor() {
         `)
       }
     } else {
-      // Desktop download
       const link = document.createElement("a")
       link.download = `profile-${selectedFrame.id}.png`
       link.href = canvas.toDataURL("image/png", 1.0)
@@ -391,10 +307,7 @@ export function ProfileFrameEditor() {
       <Container size="2xl" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <ImageUploader onImageUpload={handleImageUpload} />
-          <FrameSelector
-            selectedFrameId={selectedFrame.id}
-            onSelectFrame={handleFrameSelect}
-          />
+          <FrameSelector selectedFrameId={selectedFrame.id} onSelectFrame={handleFrameSelect} />
         </div>
         <div className="lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)]">
           <CanvasEditor

@@ -1,6 +1,4 @@
-"use client"
-
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 
 import { Container } from "@gmana/react/container"
 import { cn } from "@gmana/utils"
@@ -16,19 +14,13 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "border-border sticky top-0 z-10 h-14 border-b backdrop-blur-sm transition-shadow duration-300",
+        "sticky top-0 z-10 h-14 border-b border-border backdrop-blur-sm transition-shadow duration-300",
         isScrolled ? "bg-background/95 shadow-sm" : "bg-background/80"
       )}
     >
-      <Container
-        size="2xl"
-        className="flex h-full items-center justify-between"
-      >
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-80"
-        >
-          <KCDIIcon className="text-primary h-6 w-auto" />
+      <Container size="2xl" className="flex h-full items-center justify-between">
+        <Link to="/" className="flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-80">
+          <KCDIIcon className="h-6 w-auto text-primary" />
           <span className="sr-only">KCDI</span>
         </Link>
         <Navigation />

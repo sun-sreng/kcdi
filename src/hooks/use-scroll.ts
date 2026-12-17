@@ -1,5 +1,3 @@
-"use client"
-
 import { useEffect, useState } from "react"
 
 export function useScroll(threshold = 20) {
@@ -11,7 +9,7 @@ export function useScroll(threshold = 20) {
     }
 
     window.addEventListener("scroll", handleScroll)
-    handleScroll() // Check initial scroll position
+    handleScroll()
 
     return () => window.removeEventListener("scroll", handleScroll)
   }, [threshold])

@@ -6,13 +6,9 @@ interface ShareParams {
   description: string
 }
 
-export const buildShareUrl = (
-  platform: SocialPlatform,
-  { url, title, description }: ShareParams
-): string => {
+export const buildShareUrl = (platform: SocialPlatform, { url, title }: ShareParams): string => {
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
-  const encodedDescription = encodeURIComponent(description)
 
   const shareUrls: Record<SocialPlatform, string> = {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
@@ -26,9 +22,5 @@ export const buildShareUrl = (
 }
 
 export const openShareWindow = (url: string): void => {
-  window.open(
-    url,
-    "share-dialog",
-    "width=600,height=400,toolbar=0,status=0,location=0,menubar=0"
-  )
+  window.open(url, "share-dialog", "width=600,height=400,toolbar=0,status=0,location=0,menubar=0")
 }

@@ -11,18 +11,11 @@ interface UseShareProps {
   onError?: (platform: SocialPlatform, error: unknown) => void
 }
 
-export const useShare = ({
-  url,
-  title,
-  description,
-  onShare,
-  onError,
-}: UseShareProps) => {
+export const useShare = ({ url, title, description, onShare, onError }: UseShareProps) => {
   const handleShare = useCallback(
     async (platform: SocialPlatform) => {
       try {
-        const canUseNativeShare =
-          typeof navigator !== "undefined" && navigator.share
+        const canUseNativeShare = typeof navigator !== "undefined" && navigator.share
 
         if (platform === "native" && canUseNativeShare) {
           await navigator.share({
@@ -33,9 +26,7 @@ export const useShare = ({
         } else {
           const shareUrl = buildShareUrl(platform, { url, title, description })
           if (!shareUrl) {
-            throw new Error(
-              `Failed to build share URL for platform: ${platform}`
-            )
+            throw new Error(`Failed to build share URL for platform: ${platform}`)
           }
 
           openShareWindow(shareUrl)
