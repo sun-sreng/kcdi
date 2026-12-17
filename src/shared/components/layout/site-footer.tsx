@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router"
-import { Facebook, Github, Heart, Instagram, Twitter } from "lucide-react"
+import { Heart } from "lucide-react"
 
 import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons/kcdi-icon"
+import { SocialShare } from "@/shared/components/social-share/social-share"
 
 export function SiteFooter() {
   return (
@@ -49,18 +50,7 @@ export function SiteFooter() {
           <div>
             <h3 className="mb-4 font-semibold">Connect</h3>
             <div className="flex gap-3">
-              <a href="https://facebook.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="Facebook">
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a href="https://instagram.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="Instagram">
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a href="https://twitter.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="Twitter">
-                <Twitter className="h-4 w-4" />
-              </a>
-              <a href="https://github.com" className="rounded-md bg-muted p-2 transition-colors hover:bg-muted/80" aria-label="GitHub">
-                <Github className="h-4 w-4" />
-              </a>
+              <SocialShare display="icon" />
             </div>
           </div>
         </div>

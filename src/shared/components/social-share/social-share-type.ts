@@ -19,10 +19,14 @@ export interface ShareProps {
   className?: string
   onShare?: (platform: SocialPlatform) => void
   platforms?: SocialPlatform[]
+  display?: ShareButtonDisplay
 }
+
+export type ShareButtonDisplay = "icon" | "label" | "icon-label"
 
 export interface ShareButtonProps {
   config: ShareConfig
   onClick: () => void
   className?: string
+  display?: ShareButtonDisplay
 }
