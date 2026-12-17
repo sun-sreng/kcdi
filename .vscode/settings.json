@@ -1,11 +1,13 @@
 {
   "cSpell.words": [
+    "AUTOINCREMENT",
     "isnan",
     "KCDI",
     "nonconstructor",
     "nonoctal",
     "Pchum",
     "PRFVHZ",
+    "strftime",
     "workerd"
   ],
   "editor.defaultFormatter": "oxc.oxc-vscode",
