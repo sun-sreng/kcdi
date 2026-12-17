@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "deploy": "cf deploy",
-    "cf-typegen": "cf workers types"
+    "cf-typegen": "cf workers types",
+    "db:migration:new": "cf d1 migrations create",
+    "db:migrate": "cf d1 migrations apply 3cc9acee-f893-451f-a141-e6982af95825 --local",
+    "db:migrate:remote": "cf d1 migrations apply 3cc9acee-f893-451f-a141-e6982af95825"
   },
   "dependencies": {
     "@gmana/react": "^0.3.14",
