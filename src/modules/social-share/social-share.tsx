@@ -1,4 +1,4 @@
-import { cn } from "@gmana/utils"
+import { cn } from "@/shared/utils/cn"
 
 import { ShareButton } from "./social-share-button"
 import { SHARE_CONFIGS } from "./social-share-constants"

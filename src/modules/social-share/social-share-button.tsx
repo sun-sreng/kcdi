@@ -1,8 +1,8 @@
 import React from "react"
 
-import { Button } from "@gmana/react/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@gmana/react/tooltip"
-import { cn } from "@gmana/utils"
+import { Button } from "@/shared/components/ui/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/components/ui/tooltip"
+import { cn } from "@/shared/utils/cn"
 
 import type { ShareButtonProps } from "./social-share-type"
 
@@ -18,7 +18,7 @@ export const ShareButton: React.FC<ShareButtonProps> = ({ config, onClick, class
             {label}
           </Button>
         </TooltipTrigger>
-        <TooltipContent className="border-gmana bg-gmana! text-gmana! rounded-none border">
+        <TooltipContent className="rounded-none border">
           <p>Shared To {label}</p>
         </TooltipContent>
       </Tooltip>

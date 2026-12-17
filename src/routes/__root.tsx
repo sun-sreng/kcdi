@@ -1,12 +1,11 @@
 import { PropsWithChildren } from "react"
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
 
-import { ThemeProvider } from "@gmana/react/theme-provider"
-
 import { googleTagManagerScript } from "@/infrastructure/google-tag-manager"
 import { getSiteOrigin } from "@/infrastructure/site-origin"
 import { SiteFooter } from "@/shared/components/layout/site-footer"
 import { SiteHeader } from "@/shared/components/layout/site-header"
+import { ThemeProvider } from "@/shared/components/theme-provider"
 import { seo } from "@/shared/utils/seo"
 import appCss from "@/styles/globals.css?url"
 

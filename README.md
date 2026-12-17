@@ -47,8 +47,15 @@ Check a deploy without uploading it with `cf deploy --dry-run`.
   - `social-share/` — social share buttons (not used on any page yet).
 - `src/shared/` — code with no business meaning that several places use:
   layout (header, footer, navigation), icons, error and 404 components,
-  `hooks/use-scroll.ts`, and `utils/seo.ts`, which builds a page's title,
-  description, Open Graph and Twitter tags for a route's `head()`.
+  `Container`, the light/dark theme (`theme-provider.tsx`, `theme-toggle.tsx`),
+  `hooks/use-scroll.ts`, `utils/cn.ts`, and `utils/seo.ts`, which builds a
+  page's title, description, Open Graph and Twitter tags for a route's `head()`.
+- `src/shared/components/ui/` — [shadcn/ui](https://ui.shadcn.com/) components,
+  copied into the repo and owned here. Several are adjusted to the site's look
+  (button variants, card header spacing, input and textarea placeholders). Add
+  more with `bunx shadcn@latest add <name>` (`components.json` points it at this
+  folder). The CLI currently writes `import { cn } from "cn"` and installs the
+  `cn` package: change the import to `@/shared/utils/cn` and run `bun remove cn`.
 - `src/infrastructure/` — platform integrations: the D1 accessor
   (`d1.server.ts`), Google Tag Manager, and `site-origin.ts`, the origin the
   site is served from, taken from the request and used for absolute

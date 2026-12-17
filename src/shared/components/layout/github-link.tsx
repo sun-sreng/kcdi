@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react"
 
-import { Button } from "@gmana/react/button"
-import { Icons } from "@gmana/react/icons"
-import { Skeleton } from "@gmana/react/skeleton"
+import { GitHubIcon } from "@/shared/components/icons"
+import { Button } from "@/shared/components/ui/button"
+import { Skeleton } from "@/shared/components/ui/skeleton"
 
 export function GitHubLink() {
   return (
     <Button asChild size="sm" variant="ghost" className="h-8 shadow-none">
       <a href="https://github.com/sun-sreng/kcdi" target="_blank" rel="noreferrer">
-        <Icons.gitHub />
+        <GitHubIcon />
         <StarsCount />
       </a>
     </Button>
