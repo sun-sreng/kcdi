@@ -1,5 +1,6 @@
-import { sql } from "drizzle-orm"
 import { sqliteTable, text } from "drizzle-orm/sqlite-core"
+
+import { isoTimestamp } from "../../infrastructure/db-columns"
 
 /**
  * Editable site content, one JSON value per key (e.g. "contact.channels").
@@ -8,7 +9,5 @@ import { sqliteTable, text } from "drizzle-orm/sqlite-core"
 export const siteSettings = sqliteTable("site_settings", {
   key: text("key").primaryKey(),
   value: text("value", { mode: "json" }).notNull(),
-  updatedAt: text("updated_at")
-    .notNull()
-    .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+  updatedAt: isoTimestamp("updated_at"),
 })

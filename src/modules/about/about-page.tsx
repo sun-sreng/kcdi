@@ -1,10 +1,29 @@
 import { Link } from "@tanstack/react-router"
-import { Button } from "@gmana/ui/components/button"
+import { buttonVariants } from "@gmana/ui/components/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@gmana/ui/components/card"
 import { Container } from "@gmana/ui/components/container"
 import { Download, Heart, Palette, Share2, Users } from "lucide-react"
 
 import { KCDIIcon } from "@/shared/components/icons/kcdi-icon"
+import { SITE_TAGLINE } from "@/shared/site-config"
+
+const FEATURES = [
+  {
+    icon: Palette,
+    title: "Beautiful Frames",
+    description: "Choose from a curated collection of frames celebrating Cambodian culture, holidays, and special occasions.",
+  },
+  {
+    icon: Download,
+    title: "Easy Download",
+    description: "Download your customized profile picture instantly in high quality, ready to use on any social media platform.",
+  },
+  {
+    icon: Share2,
+    title: "Share Proudly",
+    description: "Share your Khmer pride with friends and family across social media with our integrated sharing features.",
+  },
+]
 
 export function AboutPage() {
   return (
@@ -15,7 +34,7 @@ export function AboutPage() {
           <h1 className="text-4xl font-bold text-foreground">About</h1>
           <KCDIIcon className="h-7 w-auto text-primary" />
         </div>
-        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">Khmer Can Do It - Empowering Cambodian creativity through personalized profile frames</p>
+        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">{SITE_TAGLINE}</p>
       </div>
 
       {/* Mission Section */}
@@ -35,41 +54,19 @@ export function AboutPage() {
 
       {/* Features Grid */}
       <div className="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <Palette className="h-6 w-6 text-primary" />
-              <CardTitle>Beautiful Frames</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Choose from a curated collection of frames celebrating Cambodian culture, holidays, and special occasions.</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <Download className="h-6 w-6 text-primary" />
-              <CardTitle>Easy Download</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Download your customized profile picture instantly in high quality, ready to use on any social media platform.</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <Share2 className="h-6 w-6 text-primary" />
-              <CardTitle>Share Proudly</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Share your Khmer pride with friends and family across social media with our integrated sharing features.</p>
-          </CardContent>
-        </Card>
+        {FEATURES.map(({ icon: Icon, title, description }) => (
+          <Card key={title}>
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <Icon className="h-6 w-6 text-primary" />
+                <CardTitle>{title}</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">{description}</p>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       {/* Cultural Celebration */}
@@ -130,10 +127,8 @@ export function AboutPage() {
           <CardContent className="pt-8 pb-8">
             <h3 className="mb-4 text-2xl font-bold text-foreground">Ready to Create Your Profile Frame?</h3>
             <p className="mb-6 text-muted-foreground">Start designing your personalized Khmer profile picture today</p>
-            <Link to="/">
-              <Button size="lg" className="bg-primary hover:bg-primary/90">
-                Start Creating
-              </Button>
+            <Link to="/" className={buttonVariants({ size: "lg" })}>
+              Start Creating
             </Link>
           </CardContent>
         </Card>

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { KEYBOARD_PAN_STEP, MAX_SCALE, MIN_SCALE, WHEEL_ZOOM_FACTOR, ZOOM_BUTTON_STEP } from "./frame-editor-constants"
+import { KEYBOARD_PAN_FAST_MULTIPLIER, KEYBOARD_PAN_STEP, WHEEL_ZOOM_FACTOR, ZOOM_BUTTON_STEP } from "./frame-editor-constants"
 import type { Frame, Point } from "./frame-editor-type"
-import { clampScale, getDistance, getMidpoint, isImageFile } from "./frame-editor-utils"
+import { clampZoom, getDistance, getMidpoint, isImageFile } from "./frame-editor-utils"
 
 interface Gesture {
   /** Midpoint of the pointers when the gesture (re)started, in CSS pixels. */
@@ -19,6 +19,8 @@ interface Gesture {
  * CSS pixels: otherwise the photo would lag behind the finger whenever the
  * canvas is displayed smaller than its 500px drawing size.
  */
+export type CanvasPanZoom = ReturnType<typeof useCanvasPanZoom>
+
 export const useCanvasPanZoom = (canvasRef: React.RefObject<HTMLCanvasElement | null>) => {
   const [offset, setOffset] = useState<Point>({ x: 0, y: 0 })
   const [scale, setScaleState] = useState(1)
@@ -32,8 +34,8 @@ export const useCanvasPanZoom = (canvasRef: React.RefObject<HTMLCanvasElement | 
   const pointers = useRef(new Map<number, Point>())
   const gesture = useRef<Gesture | null>(null)
 
-  const setScale = useCallback((s: number) => setScaleState(clampScale(s, MIN_SCALE, MAX_SCALE)), [])
-  const zoomBy = useCallback((delta: number) => setScaleState((s) => clampScale(s + delta, MIN_SCALE, MAX_SCALE)), [])
+  const setScale = useCallback((nextScale: number) => setScaleState(clampZoom(nextScale)), [])
+  const zoomBy = useCallback((delta: number) => setScaleState((current) => clampZoom(current + delta)), [])
 
   const reset = useCallback(() => {
     setOffset({ x: 0, y: 0 })
@@ -97,7 +99,7 @@ export const useCanvasPanZoom = (canvasRef: React.RefObject<HTMLCanvasElement | 
   }
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
-    const step = e.shiftKey ? KEYBOARD_PAN_STEP * 5 : KEYBOARD_PAN_STEP
+    const step = e.shiftKey ? KEYBOARD_PAN_STEP * KEYBOARD_PAN_FAST_MULTIPLIER : KEYBOARD_PAN_STEP
     const pan = (dx: number, dy: number) => setOffset((o) => ({ x: o.x + dx, y: o.y + dy }))
 
     switch (e.key) {
@@ -153,6 +155,7 @@ export const useCanvasPanZoom = (canvasRef: React.RefObject<HTMLCanvasElement | 
     zoomBy,
     reset,
     getCanvasProps: () => ({
+      ref: canvasRef,
       onPointerDown,
       onPointerMove,
       onPointerUp: onPointerEnd,
@@ -162,17 +165,17 @@ export const useCanvasPanZoom = (canvasRef: React.RefObject<HTMLCanvasElement | 
   }
 }
 
-/** Loads the selected frame's overlay image; null for gradient-only frames. */
-export const useFrameImage = (frame: Frame) => {
+/** Loads a frame's overlay image; null for gradient-only frames and while loading. */
+export const useFrameImage = ({ imageSrc }: Frame) => {
   const [frameImage, setFrameImage] = useState<HTMLImageElement | null>(null)
 
   useEffect(() => {
-    if (!frame.imageSrc) {
+    if (!imageSrc) {
       setFrameImage(null)
       return
     }
 
-    // Ignore an image that finishes loading after the user picked another frame;
+    // Ignore an image that finishes loading after the frame changed;
     // otherwise it would replace the current frame on the canvas.
     let cancelled = false
     const img = new Image()
@@ -180,12 +183,12 @@ export const useFrameImage = (frame: Frame) => {
     img.onload = () => {
       if (!cancelled) setFrameImage(img)
     }
-    img.src = frame.imageSrc
+    img.src = imageSrc
 
     return () => {
       cancelled = true
     }
-  }, [frame])
+  }, [imageSrc])
 
   return frameImage
 }

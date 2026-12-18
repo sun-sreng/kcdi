@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 
-import { clampScale, computeImageDrawRect, getDistance, getMidpoint, isImageFile, isMobileUserAgent } from "./frame-editor-utils"
+import { MAX_SCALE, MIN_SCALE } from "./frame-editor-constants"
+import { buildLongPressSaveHtml } from "./frame-editor-functions"
+import { clampScale, clampZoom, computeImageDrawRect, getDistance, getMidpoint, isImageFile, isMobileUserAgent } from "./frame-editor-utils"
 
 const noOffset = { x: 0, y: 0 }
 
@@ -27,6 +29,20 @@ describe("clampScale", () => {
     expect(clampScale(0.2, 0.5, 3)).toBe(0.5)
     expect(clampScale(1.5, 0.5, 3)).toBe(1.5)
     expect(clampScale(9, 0.5, 3)).toBe(3)
+  })
+})
+
+describe("clampZoom", () => {
+  it("clamps to the editor's zoom limits", () => {
+    expect(clampZoom(0)).toBe(MIN_SCALE)
+    expect(clampZoom(1)).toBe(1)
+    expect(clampZoom(100)).toBe(MAX_SCALE)
+  })
+})
+
+describe("buildLongPressSaveHtml", () => {
+  it("embeds the image so it can be long-pressed", () => {
+    expect(buildLongPressSaveHtml("data:image/png;base64,AAA")).toContain('<img src="data:image/png;base64,AAA"')
   })
 })
 

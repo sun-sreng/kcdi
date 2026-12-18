@@ -2,7 +2,6 @@ import { cn } from "cn"
 
 interface KCDIIconProps {
   className?: string
-  size?: number
 }
 
 export function KCDIIcon({ className }: KCDIIconProps) {

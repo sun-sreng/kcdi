@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@gman
 import { cn } from "cn"
 import { Check } from "lucide-react"
 
-import { frames } from "./frame-editor-constants"
+import { FRAMES } from "./frame-editor-constants"
 import { FramePreview } from "./frame-editor-preview"
 import type { Frame } from "./frame-editor-type"
 
@@ -15,7 +15,7 @@ export const FrameSelector = ({ selectedFrameId, onSelectFrame }: { selectedFram
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
-          {frames.map((frame) => {
+          {FRAMES.map((frame) => {
             const isSelected = selectedFrameId === frame.id
             return (
               <button

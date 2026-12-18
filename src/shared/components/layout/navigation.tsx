@@ -13,7 +13,7 @@ const navigationItems = [{ to: "/about", label: "About" }] as const
 
 export function Navigation({ className }: NavigationProps) {
   return (
-    <nav className={cn("flex items-center gap-3", className)} role="navigation">
+    <nav className={cn("flex items-center gap-3", className)}>
       <GitHubLink />
       <ThemeToggle />
       {navigationItems.map(({ to, label }) => (

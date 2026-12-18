@@ -11,6 +11,25 @@ import appCss from "@/styles/globals.css?url"
 
 const gtmId = import.meta.env.VITE_GOOGLE_TAG_MANAGER_ID
 
+/** Pixel size of public/opengraph-image.png and public/twitter-image.png. */
+const SOCIAL_IMAGE_SIZE = { width: 1917, height: 693 }
+/** Pixel size of public/icon.png and public/apple-icon.png. */
+const ICON_SIZE = "512x215"
+
+/**
+ * The image tags for one network's link preview. Open Graph tags use the
+ * `property` attribute and Twitter tags use `name`, as each spec requires.
+ */
+function socialImageMeta(prefix: "og" | "twitter", url: string) {
+  const attribute = prefix === "og" ? "property" : "name"
+  return [
+    { [attribute]: `${prefix}:image`, content: url },
+    { [attribute]: `${prefix}:image:type`, content: "image/png" },
+    { [attribute]: `${prefix}:image:width`, content: String(SOCIAL_IMAGE_SIZE.width) },
+    { [attribute]: `${prefix}:image:height`, content: String(SOCIAL_IMAGE_SIZE.height) },
+  ]
+}
+
 export const Route = createRootRoute({
   loader: () => ({ origin: getSiteOrigin() }),
   head: ({ loaderData }) => ({
@@ -19,31 +38,14 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       ...seo({}),
       { name: "robots", content: "index, follow" },
-      {
-        property: "og:image",
-        content: `${loaderData?.origin}/opengraph-image.png`,
-      },
-      { property: "og:image:type", content: "image/png" },
-      { property: "og:image:width", content: "1917" },
-      { property: "og:image:height", content: "693" },
+      ...socialImageMeta("og", `${loaderData?.origin}/opengraph-image.png`),
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:image",
-        content: `${loaderData?.origin}/twitter-image.png`,
-      },
-      { name: "twitter:image:type", content: "image/png" },
-      { name: "twitter:image:width", content: "1917" },
-      { name: "twitter:image:height", content: "693" },
+      ...socialImageMeta("twitter", `${loaderData?.origin}/twitter-image.png`),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/icon.png", type: "image/png", sizes: "512x215" },
-      {
-        rel: "apple-touch-icon",
-        href: "/apple-icon.png",
-        type: "image/png",
-        sizes: "512x215",
-      },
+      { rel: "icon", href: "/icon.png", type: "image/png", sizes: ICON_SIZE },
+      { rel: "apple-touch-icon", href: "/apple-icon.png", type: "image/png", sizes: ICON_SIZE },
     ],
     scripts: gtmId ? [{ children: googleTagManagerScript(gtmId) }] : [],
   }),

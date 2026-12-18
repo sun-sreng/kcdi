@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Container } from "@gmana/ui/components/container"
 
 import { CanvasEditor } from "./frame-editor-canvas"
-import { frames } from "./frame-editor-constants"
+import { FRAMES, getNotAnImageError, UNREADABLE_IMAGE_ERROR } from "./frame-editor-constants"
 import { downloadCanvasImage, drawFrameComposite, readImageFile } from "./frame-editor-functions"
 import { useCanvasPanZoom, useFrameImage, usePasteImage } from "./frame-editor-hooks"
 import { FrameSelector } from "./frame-editor-selector"
@@ -13,16 +13,17 @@ import { isImageFile } from "./frame-editor-utils"
 export function ProfileFrameEditor() {
   const [userImage, setUserImage] = useState<HTMLImageElement | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
-  const [selectedFrame, setSelectedFrame] = useState<Frame>(frames[0])
+  const [selectedFrame, setSelectedFrame] = useState<Frame>(FRAMES[0])
   const frameImage = useFrameImage(selectedFrame)
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const { offset, scale, isPanning, setScale, zoomBy, reset: resetPanZoom, getCanvasProps } = useCanvasPanZoom(canvasRef)
+  const panZoom = useCanvasPanZoom(canvasRef)
+  const { offset, scale, reset: resetPanZoom } = panZoom
 
   const handleImageUpload = (file: File) => {
     if (!isImageFile(file)) {
-      setUploadError(`"${file.name}" isn't an image. Choose a JPG, PNG or WebP photo.`)
+      setUploadError(getNotAnImageError(file.name))
       return
     }
     readImageFile(file)
@@ -31,7 +32,7 @@ export function ProfileFrameEditor() {
         setUploadError(null)
         resetPanZoom()
       })
-      .catch(() => setUploadError("We couldn't read that image. It may be damaged or in an unsupported format; try another photo."))
+      .catch(() => setUploadError(UNREADABLE_IMAGE_ERROR))
   }
 
   usePasteImage(handleImageUpload)
@@ -71,21 +72,7 @@ export function ProfileFrameEditor() {
             <ImageUploader userImage={userImage} error={uploadError} onImageUpload={handleImageUpload} onBrowse={openFilePicker} onRemove={removeImage} />
           </div>
           <div className="lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-            <CanvasEditor
-              userImage={userImage}
-              scale={scale}
-              isPanning={isPanning}
-              setScale={setScale}
-              zoomBy={zoomBy}
-              onReset={resetPanZoom}
-              canvasProps={{
-                ...getCanvasProps(),
-                ref: canvasRef as React.RefObject<HTMLCanvasElement>,
-              }}
-              onDownload={downloadImage}
-              onBrowse={openFilePicker}
-              onImageUpload={handleImageUpload}
-            />
+            <CanvasEditor userImage={userImage} panZoom={panZoom} onDownload={downloadImage} onBrowse={openFilePicker} onImageUpload={handleImageUpload} />
           </div>
           <div className="lg:col-start-1 lg:self-start">
             <FrameSelector selectedFrameId={selectedFrame.id} onSelectFrame={setSelectedFrame} />

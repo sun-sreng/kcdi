@@ -1,4 +1,4 @@
-const SITE_NAME = "KCDI"
+import { SITE_NAME } from "@/shared/site-config"
 
 interface SeoOptions {
   title?: string

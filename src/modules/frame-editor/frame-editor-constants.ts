@@ -1,6 +1,6 @@
 import type { Frame } from "./frame-editor-type"
 
-export const frames: Frame[] = [
+export const FRAMES: Frame[] = [
   {
     id: "cambodia-defense",
     name: "Defense",
@@ -69,5 +69,12 @@ export const MOBILE_USER_AGENT_PATTERN = /Android|iPhone|iPad|iPod|BlackBerry|IE
 
 /** Scale change for one press of a zoom button or the +/- keys. */
 export const ZOOM_BUTTON_STEP = 0.1
-/** Canvas pixels moved by one arrow-key press; Shift moves five times as far. */
+/** Canvas pixels moved by one arrow-key press. */
 export const KEYBOARD_PAN_STEP = 10
+/** How many times further an arrow-key press moves while Shift is held. */
+export const KEYBOARD_PAN_FAST_MULTIPLIER = 5
+
+/** Shown when the chosen file is not an image. */
+export const getNotAnImageError = (fileName: string) => `"${fileName}" isn't an image. Choose a JPG, PNG or WebP photo.`
+/** Shown when an image file can't be decoded. */
+export const UNREADABLE_IMAGE_ERROR = "We couldn't read that image. It may be damaged or in an unsupported format; try another photo."

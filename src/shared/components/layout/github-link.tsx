@@ -3,42 +3,48 @@ import { GitHubIcon } from "@gmana/ui/components/brand-icons"
 import { buttonVariants } from "@gmana/ui/components/button"
 import { Skeleton } from "@gmana/ui/components/skeleton"
 
+import { GITHUB_REPO } from "@/shared/site-config"
+
 export function GitHubLink() {
   return (
-    <a href="https://github.com/sun-sreng/kcdi" target="_blank" rel="noreferrer" className={buttonVariants({ size: "sm", variant: "ghost", className: "h-8 shadow-none" })}>
+    <a href={`https://github.com/${GITHUB_REPO}`} target="_blank" rel="noreferrer" className={buttonVariants({ size: "sm", variant: "ghost", className: "h-8 shadow-none" })}>
       <GitHubIcon />
       <StarsCount />
     </a>
   )
 }
 
-function StarsCount() {
-  const [stars, setStars] = useState<number | null>(null)
-  const [loading, setLoading] = useState(true)
+/** Star count as shown next to the icon: "950", "1.2k". */
+export function formatStarCount(stars: number) {
+  return stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars.toLocaleString()
+}
+
+/** undefined while loading; null when GitHub didn't answer with a count. */
+function useStarCount() {
+  const [stars, setStars] = useState<number | null | undefined>(undefined)
 
   useEffect(() => {
-    async function fetchStars() {
-      try {
-        const response = await fetch("https://api.github.com/repos/sun-sreng/kcdi")
-        const data = (await response.json()) as { stargazers_count?: number }
-        setStars(data.stargazers_count ?? null)
-      } catch (error) {
-        console.error("Failed to fetch stars:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
+    const controller = new AbortController()
 
-    fetchStars()
+    fetch(`https://api.github.com/repos/${GITHUB_REPO}`, { signal: controller.signal })
+      .then((response) => response.json() as Promise<{ stargazers_count?: number }>)
+      .then((data) => setStars(data.stargazers_count ?? null))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return
+        console.error("Failed to fetch stars:", error)
+        setStars(null)
+      })
+
+    return () => controller.abort()
   }, [])
 
-  if (loading) {
-    return <Skeleton className="h-4 w-4" />
-  }
+  return stars
+}
 
-  if (stars === null) {
-    return null
-  }
+function StarsCount() {
+  const stars = useStarCount()
 
-  return <span className="text-xs text-muted-foreground tabular-nums">{stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars.toLocaleString()}</span>
+  if (stars === undefined) return <Skeleton className="h-4 w-4" />
+  if (stars === null) return null
+  return <span className="text-xs text-muted-foreground tabular-nums">{formatStarCount(stars)}</span>
 }

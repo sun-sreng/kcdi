@@ -1,20 +1,15 @@
-import { MOBILE_USER_AGENT_PATTERN } from "./frame-editor-constants"
-import type { DrawRect, Frame, Point } from "./frame-editor-type"
+import { MAX_SCALE, MIN_SCALE, MOBILE_USER_AGENT_PATTERN } from "./frame-editor-constants"
+import type { DrawRect, FrameGradient, Point } from "./frame-editor-type"
 
-export const createGradient = (ctx: CanvasRenderingContext2D, frame: Frame, size: number) => {
-  if (!frame.gradient) return null
+/**
+ * Builds the canvas gradient for a frame ring of the given size. A radial
+ * gradient runs across the ring itself, from `innerRadiusRatio` to the edge.
+ */
+export const createGradient = (ctx: CanvasRenderingContext2D, { type, stops }: FrameGradient, size: number, innerRadiusRatio: number) => {
+  const radius = size / 2
+  const gradient = type === "radial" ? ctx.createRadialGradient(radius, radius, radius * innerRadiusRatio, radius, radius, radius) : ctx.createLinearGradient(0, 0, size, size)
 
-  let gradient: CanvasGradient
-  if (frame.gradient.type === "radial") {
-    const r = size / 2
-    gradient = ctx.createRadialGradient(r, r, r * 0.9, r, r, r)
-  } else {
-    gradient = ctx.createLinearGradient(0, 0, size, size)
-  }
-
-  frame.gradient.stops.forEach((stop) => {
-    gradient.addColorStop(stop.offset, stop.color)
-  })
+  for (const { offset, color } of stops) gradient.addColorStop(offset, color)
 
   return gradient
 }
@@ -49,6 +44,9 @@ export const isImageFile = (file: File) => file.type.startsWith("image/")
 export const isMobileUserAgent = (userAgent: string) => MOBILE_USER_AGENT_PATTERN.test(userAgent)
 
 export const clampScale = (scale: number, min: number, max: number) => Math.min(Math.max(min, scale), max)
+
+/** Keeps the editor zoom within MIN_SCALE and MAX_SCALE. */
+export const clampZoom = (scale: number) => clampScale(scale, MIN_SCALE, MAX_SCALE)
 
 /** The average position of a set of points, such as the fingers on the canvas. */
 export const getMidpoint = (points: Point[]): Point => {

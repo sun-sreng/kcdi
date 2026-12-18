@@ -5,33 +5,19 @@ import { cn } from "cn"
 import { Download, ImagePlus, Minus, Plus, RotateCcw } from "lucide-react"
 
 import { MAX_SCALE, MIN_SCALE, SCALE_STEP, ZOOM_BUTTON_STEP } from "./frame-editor-constants"
-import { useFileDrop } from "./frame-editor-hooks"
+import { type CanvasPanZoom, useFileDrop } from "./frame-editor-hooks"
 
-export const CanvasEditor = ({
-  userImage,
-  scale,
-  isPanning,
-  setScale,
-  zoomBy,
-  onReset,
-  canvasProps,
-  onDownload,
-  onBrowse,
-  onImageUpload,
-}: {
+interface CanvasEditorProps {
   userImage: HTMLImageElement | null
-  scale: number
-  isPanning: boolean
-  setScale: (s: number) => void
-  zoomBy: (delta: number) => void
-  onReset: () => void
-  canvasProps: React.HTMLAttributes<HTMLCanvasElement> & {
-    ref?: React.RefObject<HTMLCanvasElement>
-  }
+  /** Pan and zoom state and controls from useCanvasPanZoom. */
+  panZoom: CanvasPanZoom
   onDownload: () => void
   onBrowse: () => void
   onImageUpload: (file: File) => void
-}) => {
+}
+
+export const CanvasEditor = ({ userImage, panZoom, onDownload, onBrowse, onImageUpload }: CanvasEditorProps) => {
+  const { scale, isPanning, setScale, zoomBy, reset, getCanvasProps } = panZoom
   const { isDragging, dropProps } = useFileDrop(onImageUpload)
 
   return (
@@ -41,10 +27,9 @@ export const CanvasEditor = ({
         <CardDescription>{userImage ? "Drag to move. Pinch, scroll or use the slider to zoom." : "Your framed picture will appear here."}</CardDescription>
       </CardHeader>
       <CardContent className="flex grow items-center justify-center p-4">
-        <div {...dropProps} className="relative aspect-square w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[420px]">
+        <div {...dropProps} className="relative aspect-square w-full max-w-75 sm:max-w-90 lg:max-w-105">
           <canvas
-            {...canvasProps}
-            ref={canvasProps.ref}
+            {...getCanvasProps()}
             tabIndex={userImage ? 0 : -1}
             role="img"
             aria-label={userImage ? "Framed photo. Use arrow keys to move, plus and minus to zoom, 0 to reset." : "Empty preview"}
@@ -94,7 +79,7 @@ export const CanvasEditor = ({
             </div>
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-3">
-            <Button variant="outline" size="lg" onClick={onReset} icon={<RotateCcw />} className="touch-manipulation">
+            <Button variant="outline" size="lg" onClick={reset} icon={<RotateCcw />} className="touch-manipulation">
               Reset
             </Button>
             <Button onClick={onDownload} size="lg" icon={<Download />} className="touch-manipulation">

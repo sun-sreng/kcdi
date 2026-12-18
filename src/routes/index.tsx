@@ -13,13 +13,5 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
     ],
   }),
-  component: Home,
+  component: ProfileFrameEditor,
 })
-
-function Home() {
-  return (
-    <>
-      <ProfileFrameEditor />
-    </>
-  )
-}
