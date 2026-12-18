@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { clampScale, computeImageDrawRect, isImageFile, isMobileUserAgent } from "./frame-editor-utils"
+import { clampScale, computeImageDrawRect, getDistance, getMidpoint, isImageFile, isMobileUserAgent } from "./frame-editor-utils"
 
 const noOffset = { x: 0, y: 0 }
 
@@ -49,5 +49,26 @@ describe("isMobileUserAgent", () => {
   it("treats desktop browsers as not mobile", () => {
     expect(isMobileUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36")).toBe(false)
     expect(isMobileUserAgent("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15")).toBe(false)
+  })
+})
+
+describe("getMidpoint", () => {
+  it("returns the origin for no points", () => {
+    expect(getMidpoint([])).toEqual({ x: 0, y: 0 })
+  })
+
+  it("averages two points", () => {
+    expect(
+      getMidpoint([
+        { x: 0, y: 0 },
+        { x: 10, y: 20 },
+      ])
+    ).toEqual({ x: 5, y: 10 })
+  })
+})
+
+describe("getDistance", () => {
+  it("measures the straight-line distance", () => {
+    expect(getDistance({ x: 0, y: 0 }, { x: 3, y: 4 })).toBe(5)
   })
 })

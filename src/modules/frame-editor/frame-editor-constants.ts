@@ -66,3 +66,8 @@ export const SCALE_STEP = 0.01
 export const WHEEL_ZOOM_FACTOR = 0.001
 
 export const MOBILE_USER_AGENT_PATTERN = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i
+
+/** Scale change for one press of a zoom button or the +/- keys. */
+export const ZOOM_BUTTON_STEP = 0.1
+/** Canvas pixels moved by one arrow-key press; Shift moves five times as far. */
+export const KEYBOARD_PAN_STEP = 10
