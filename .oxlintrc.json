@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react"],
-  "jsPlugins": ["@tanstack/eslint-plugin-router"],
   "categories": {
     "correctness": "off"
   },
@@ -73,8 +72,6 @@
     "valid-typeof": "error",
     "no-array-constructor": "error",
     "no-unused-expressions": "error",
-    "@tanstack/router/create-route-property-order": "warn",
-    "@tanstack/router/route-param-names": "error",
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "typescript/ban-ts-comment": "error",
@@ -140,6 +137,6 @@
     }
   ],
   "options": {
-    "reportUnusedDisableDirectives": "error" // or "off" or "warn"
+    "reportUnusedDisableDirectives": "error"
   }
 }
