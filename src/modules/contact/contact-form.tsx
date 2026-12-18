@@ -1,11 +1,10 @@
 import { useHydrated } from "@tanstack/react-router"
+import { Button } from "@gmana/ui/components/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@gmana/ui/components/card"
+import { Field, FieldError, FieldLabel } from "@gmana/ui/components/field"
+import { Input } from "@gmana/ui/components/input"
+import { Textarea } from "@gmana/ui/components/textarea"
 import { Send } from "lucide-react"
-
-import { Button } from "@/shared/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card"
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field"
-import { Input } from "@/shared/components/ui/input"
-import { Textarea } from "@/shared/components/ui/textarea"
 
 import { contactFieldId, type ContactTextField } from "./contact-constants"
 import { useContactForm } from "./contact-hooks"

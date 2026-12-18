@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react"
-
-import { GitHubIcon } from "@/shared/components/icons/github-icon"
-import { buttonVariants } from "@/shared/components/ui/button"
-import { Skeleton } from "@/shared/components/ui/skeleton"
+import { GitHubIcon } from "@gmana/ui/components/brand-icons"
+import { buttonVariants } from "@gmana/ui/components/button"
+import { Skeleton } from "@gmana/ui/components/skeleton"
 
 export function GitHubLink() {
   return (

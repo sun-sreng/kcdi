@@ -1,9 +1,8 @@
+import { Button } from "@gmana/ui/components/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@gmana/ui/components/card"
+import { Slider } from "@gmana/ui/components/slider"
 import { cn } from "cn"
 import { Download, ImageIcon } from "lucide-react"
-
-import { Button } from "@/shared/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/shared/components/ui/card"
-import { Slider } from "@/shared/components/ui/slider"
 
 import { MAX_SCALE, MIN_SCALE, SCALE_STEP } from "./frame-editor-constants"
 
@@ -45,7 +44,14 @@ export const CanvasEditor = ({
               <span className="text-muted-foreground">Zoom</span>
               <span className="font-medium">{Math.round(scale * 100)}%</span>
             </div>
-            <Slider value={scale} onValueChange={setScale} min={MIN_SCALE} max={MAX_SCALE} step={SCALE_STEP} className="touch-manipulation" />
+            <Slider
+              value={scale}
+              onValueChange={(value) => setScale(Array.isArray(value) ? value[0] : value)}
+              min={MIN_SCALE}
+              max={MAX_SCALE}
+              step={SCALE_STEP}
+              className="touch-manipulation"
+            />
           </div>
           <Button onClick={onDownload} size="lg" className="touch-manipulation">
             <Download className="mr-2 h-4 w-4" />

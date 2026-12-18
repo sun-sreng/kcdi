@@ -1,13 +1,23 @@
+import { useEffect } from "react"
+import { Button } from "@gmana/ui/components/button"
+import { useResolvedTheme } from "@gmana/ui/hooks/use-resolved-theme"
 import { cn } from "cn"
 import { MoonIcon, SunIcon } from "lucide-react"
 
-import { Button } from "@/shared/components/ui/button"
-
-import { useTheme } from "./theme-provider"
+import { parseTheme, setTheme, THEME_STORAGE_KEY } from "./theme"
 
 /** Switches between light and dark with one click; the icons swap with CSS, so the server and browser renders match. */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme()
+  const resolvedTheme = useResolvedTheme()
+
+  // Another tab changed the theme.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === THEME_STORAGE_KEY) document.documentElement.dataset.theme = parseTheme(event.newValue)
+    }
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
+  }, [])
 
   return (
     <Button

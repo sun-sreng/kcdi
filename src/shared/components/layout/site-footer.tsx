@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router"
+import { Container } from "@gmana/ui/components/container"
 import { Heart } from "lucide-react"
 
-import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons/kcdi-icon"
 import { SocialShare } from "@/shared/components/social-share/social-share"
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-muted/30">
-      <Container size="2xl" className="py-12">
+      <Container className="max-w-(--breakpoint-2xl) py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="mb-4 flex items-center gap-2">

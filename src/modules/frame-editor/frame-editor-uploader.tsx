@@ -1,8 +1,7 @@
 import { useRef, useState } from "react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@gmana/ui/components/card"
 import { cn } from "cn"
 import { Upload } from "lucide-react"
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 export const ImageUploader = ({ onImageUpload }: { onImageUpload: (file: File) => void }) => {
   const [isDragging, setIsDragging] = useState(false)

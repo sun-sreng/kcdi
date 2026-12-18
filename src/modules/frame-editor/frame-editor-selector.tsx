@@ -1,6 +1,5 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@gmana/ui/components/card"
 import { cn } from "cn"
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 import { frames } from "./frame-editor-constants"
 import { FramePreview } from "./frame-editor-preview"

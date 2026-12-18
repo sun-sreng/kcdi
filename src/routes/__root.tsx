@@ -5,7 +5,7 @@ import { googleTagManagerScript } from "@/infrastructure/google-tag-manager"
 import { getSiteOrigin } from "@/infrastructure/site-origin"
 import { SiteFooter } from "@/shared/components/layout/site-footer"
 import { SiteHeader } from "@/shared/components/layout/site-header"
-import { ThemeProvider } from "@/shared/components/theme-provider"
+import { ThemeScript } from "@/shared/components/theme"
 import { seo } from "@/shared/utils/seo"
 import appCss from "@/styles/globals.css?url"
 
@@ -52,16 +52,15 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: PropsWithChildren) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="system" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="bg-background text-foreground antialiased">
-        <ThemeProvider>
-          <SiteHeader />
-          <main className="min-h-screen py-5">{children}</main>
-          <SiteFooter />
-        </ThemeProvider>
+        <ThemeScript />
+        <SiteHeader />
+        <main className="min-h-screen py-5">{children}</main>
+        <SiteFooter />
         <Scripts />
       </body>
     </html>

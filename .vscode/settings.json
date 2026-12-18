@@ -1,17 +1,5 @@
 {
-  "cSpell.words": [
-    "AUTOINCREMENT",
-    "describedby",
-    "isnan",
-    "KCDI",
-    "nonconstructor",
-    "nonoctal",
-    "opengraph",
-    "Pchum",
-    "PRFVHZ",
-    "strftime",
-    "workerd"
-  ],
+  "cSpell.words": ["AUTOINCREMENT", "describedby", "isnan", "KCDI", "nonconstructor", "nonoctal", "opengraph", "Pchum", "PRFVHZ", "strftime", "workerd"],
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true
 }

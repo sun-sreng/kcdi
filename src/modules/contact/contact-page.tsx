@@ -1,8 +1,7 @@
+import { Button, buttonVariants } from "@gmana/ui/components/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@gmana/ui/components/card"
+import { Container } from "@gmana/ui/components/container"
 import { Heart, Mail, MapPin, MessageSquare, Phone } from "lucide-react"
-
-import { Container } from "@/shared/components/container"
-import { Button, buttonVariants } from "@/shared/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 import type { ContactChannel, ContactContent } from "./contact-content-schema"
 import { ContactForm } from "./contact-form"
@@ -17,7 +16,7 @@ export function ContactPage({ content }: { content: ContactContent }) {
   const { copy, channels, topics, social } = content
 
   return (
-    <Container size="2xl" className="">
+    <Container className="max-w-(--breakpoint-2xl)">
       <div className="mb-12 text-center">
         <div className="mb-4 flex items-center justify-center gap-3">
           <MessageSquare className="h-8 w-8 text-primary" />

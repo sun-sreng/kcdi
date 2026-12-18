@@ -1,11 +1,10 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@gmana/ui/components/card"
+import { Container } from "@gmana/ui/components/container"
 import { Calendar, Eye, Lock, Shield, Users } from "lucide-react"
-
-import { Container } from "@/shared/components/container"
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 export function PrivacyPage() {
   return (
-    <Container size="2xl" className="py-20">
+    <Container className="max-w-(--breakpoint-2xl) py-20">
       {/* Header */}
       <div className="mb-12 text-center">
         <div className="mb-4 flex items-center justify-center gap-3">

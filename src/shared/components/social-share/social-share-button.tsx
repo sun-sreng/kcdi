@@ -1,8 +1,7 @@
 import React from "react"
+import { Button } from "@gmana/ui/components/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@gmana/ui/components/tooltip"
 import { cn } from "cn"
-
-import { Button } from "@/shared/components/ui/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/components/ui/tooltip"
 
 import type { ShareButtonProps } from "./social-share-type"
 

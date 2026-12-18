@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router"
+import { Button } from "@gmana/ui/components/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@gmana/ui/components/card"
+import { Container } from "@gmana/ui/components/container"
 import { Download, Heart, Palette, Share2, Users } from "lucide-react"
 
-import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons/kcdi-icon"
-import { Button } from "@/shared/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 export function AboutPage() {
   return (
-    <Container size="2xl" className="">
+    <Container className="max-w-(--breakpoint-2xl)">
       {/* Hero Section */}
       <div className="mb-16 text-center">
         <div className="mb-4 flex items-center justify-center gap-2">

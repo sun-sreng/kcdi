@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-
-import { Container } from "@/shared/components/container"
+import { Container } from "@gmana/ui/components/container"
 
 import { CanvasEditor } from "./frame-editor-canvas"
 import { frames } from "./frame-editor-constants"
@@ -42,7 +41,7 @@ export function ProfileFrameEditor() {
 
   return (
     <section>
-      <Container size="2xl" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Container className="grid max-w-(--breakpoint-2xl) grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="space-y-6">
           <ImageUploader onImageUpload={handleImageUpload} />
           <FrameSelector selectedFrameId={selectedFrame.id} onSelectFrame={setSelectedFrame} />
