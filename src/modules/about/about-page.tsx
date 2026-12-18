@@ -73,7 +73,7 @@ export function AboutPage() {
       </div>
 
       {/* Cultural Celebration */}
-      <Card className="mb-12 bg-gradient-to-r from-primary/5 to-accent/5">
+      <Card className="mb-12 bg-linear-to-r from-primary/5 to-accent/5">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Celebrating Khmer Culture</CardTitle>
         </CardHeader>
