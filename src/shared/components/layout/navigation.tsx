@@ -1,5 +1,6 @@
+import { cn } from "cn"
+
 import { ThemeToggle } from "@/shared/components/theme-toggle"
-import { cn } from "@/shared/utils/cn"
 
 import { GitHubLink } from "./github-link"
 import { NavLink } from "./nav-link"

@@ -1,9 +1,9 @@
+import { cn } from "cn"
 import { Download, ImageIcon } from "lucide-react"
 
 import { Button } from "@/shared/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/shared/components/ui/card"
 import { Slider } from "@/shared/components/ui/slider"
-import { cn } from "@/shared/utils/cn"
 
 import { MAX_SCALE, MIN_SCALE, SCALE_STEP } from "./frame-editor-constants"
 

@@ -1,8 +1,8 @@
 import React from "react"
+import { cn } from "cn"
 
 import { Button } from "@/shared/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/components/ui/tooltip"
-import { cn } from "@/shared/utils/cn"
 
 import type { ShareButtonProps } from "./social-share-type"
 

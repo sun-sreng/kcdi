@@ -53,7 +53,7 @@ Each phase is one branch and one PR, leaves the app working, and can be paused a
 
 **Setup**
 
-- Fix `components.json` aliases for the current layout: `components: "@/shared/components"`, `ui: "@/shared/components/ui"`, `utils: "@/shared/utils/cn"`, `lib: "@/shared/utils"`, `hooks: "@/shared/hooks"`. Keep `new-york`, `neutral`, CSS variables, `tailwind.config: ""` (v4).
+- Fix `components.json` aliases for the current layout: `components: "@/shared/components"`, `ui: "@/shared/components/ui"`, `utils: "cn"`, `lib: "@/shared/utils"`, `hooks: "@/shared/hooks"`. Keep `new-york`, `neutral`, CSS variables, `tailwind.config: ""` (v4).
 - `src/shared/utils/cn.ts`: shadcn's `cn` (`clsx` + `tailwind-merge`, both already dependencies). Replace the 9 `@gmana/utils` imports.
 - `bunx shadcn@latest add button card input label textarea slider skeleton tooltip field dropdown-menu`. The components are copied into `src/shared/components/ui/` and are owned by this repo from then on.
 

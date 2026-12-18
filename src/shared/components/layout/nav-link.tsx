@@ -1,6 +1,5 @@
 import { Link, useLocation, type LinkProps } from "@tanstack/react-router"
-
-import { cn } from "@/shared/utils/cn"
+import { cn } from "cn"
 
 interface NavLinkProps {
   to: LinkProps["to"]

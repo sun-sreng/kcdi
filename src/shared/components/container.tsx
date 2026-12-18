@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-
-import { cn } from "@/shared/utils/cn"
+import { cn } from "cn"
 
 const containerVariants = cva("mx-auto w-full px-4", {
   variants: {

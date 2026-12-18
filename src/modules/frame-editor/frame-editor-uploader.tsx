@@ -1,8 +1,8 @@
 import { useRef, useState } from "react"
+import { cn } from "cn"
 import { Upload } from "lucide-react"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
-import { cn } from "@/shared/utils/cn"
 
 export const ImageUploader = ({ onImageUpload }: { onImageUpload: (file: File) => void }) => {
   const [isDragging, setIsDragging] = useState(false)

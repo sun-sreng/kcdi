@@ -1,5 +1,6 @@
+import { cn } from "cn"
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
-import { cn } from "@/shared/utils/cn"
 
 import { frames } from "./frame-editor-constants"
 import { FramePreview } from "./frame-editor-preview"

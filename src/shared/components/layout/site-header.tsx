@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router"
+import { cn } from "cn"
 
 import { Container } from "@/shared/components/container"
 import { KCDIIcon } from "@/shared/components/icons/kcdi-icon"
 import { useScroll } from "@/shared/hooks/use-scroll"
-import { cn } from "@/shared/utils/cn"
 
 import { Navigation } from "./navigation"
 

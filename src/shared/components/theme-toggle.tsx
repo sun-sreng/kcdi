@@ -1,7 +1,7 @@
+import { cn } from "cn"
 import { MoonIcon, SunIcon } from "lucide-react"
 
 import { Button } from "@/shared/components/ui/button"
-import { cn } from "@/shared/utils/cn"
 
 import { useTheme } from "./theme-provider"
 
