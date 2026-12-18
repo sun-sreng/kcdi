@@ -1,32 +1,44 @@
-import React from "react"
 import { Button } from "@gmana/ui/components/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@gmana/ui/components/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@gmana/ui/components/tooltip"
 import { cn } from "cn"
 
-import type { ShareButtonProps } from "./social-share-type"
+import { COPY_LINK_STATUS_CONTENT } from "./social-share-constants"
+import type { CopyLinkStatus, ShareButtonDisplay, SharePlatformConfig } from "./social-share-type"
 
-export const ShareButton: React.FC<ShareButtonProps> = ({ config, onClick, className = "", display = "icon-label" }) => {
-  const { icon: Icon, label, color } = config
-  const showIcon = display !== "label"
-  const showLabel = display !== "icon"
+interface ShareButtonProps {
+  config: SharePlatformConfig
+  display: ShareButtonDisplay
+  /** Native button only: the copy result replaces the button's icon and text while it shows. */
+  copyLinkStatus?: CopyLinkStatus
+  onClick: () => void
+  className?: string
+}
+
+export function ShareButton({ config, display, copyLinkStatus = "idle", onClick, className }: ShareButtonProps) {
+  const { label, actionLabel, icon: Icon } = copyLinkStatus === "idle" ? config : COPY_LINK_STATUS_CONTENT[copyLinkStatus]
+  const isIconOnly = display === "icon"
+  const showsIcon = display !== "label"
+
+  const button = (
+    <Button
+      type="button"
+      size={isIconOnly ? "icon" : "default"}
+      onClick={onClick}
+      aria-label={isIconOnly ? actionLabel : undefined}
+      className={cn("rounded-full border-transparent transition-[background-color,transform] active:scale-95", config.colorClassName, className)}
+    >
+      {showsIcon && <Icon className="size-4" aria-hidden="true" />}
+      {!isIconOnly && label}
+    </Button>
+  )
+
+  // A visible label already names the button; the tooltip is only for icon-only buttons.
+  if (!isIconOnly) return button
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger
-          render={<Button variant="outline" size={showLabel ? "default" : "icon"} />}
-          onClick={onClick}
-          type="button"
-          aria-label={showLabel ? undefined : `Share to ${label}`}
-          className={cn("rounded-full", className, color)}
-        >
-          {showIcon && <Icon className="h-4 w-4" aria-hidden="true" />}
-          {showLabel && label}
-        </TooltipTrigger>
-        <TooltipContent className="rounded-none border">
-          <p>Share to {label}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <Tooltip>
+      <TooltipTrigger render={button} />
+      <TooltipContent>{actionLabel}</TooltipContent>
+    </Tooltip>
   )
 }

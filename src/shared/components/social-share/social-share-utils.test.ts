@@ -5,29 +5,26 @@ import { buildShareUrl } from "./social-share-utils"
 const params = {
   url: "https://kcdi.example/frames?id=1&ref=a b",
   title: "KCDI & you",
-  description: "Not part of any share URL",
 }
 const url = encodeURIComponent(params.url)
 const title = encodeURIComponent(params.title)
 
 describe("buildShareUrl", () => {
-  it("builds each platform's share link with the page URL encoded", () => {
+  it("builds each platform's share URL with the page URL encoded", () => {
     expect(buildShareUrl("facebook", params)).toBe(`https://www.facebook.com/sharer/sharer.php?u=${url}`)
     expect(buildShareUrl("linkedin", params)).toBe(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`)
   })
 
   it("adds the encoded title where the platform supports it", () => {
-    expect(buildShareUrl("twitter", params)).toBe(`https://twitter.com/intent/tweet?url=${url}&text=${title}`)
-    expect(buildShareUrl("telegram", params)).toBe(`https://telegram.me/share/url?url=${url}&text=${title}`)
+    expect(buildShareUrl("x", params)).toBe(`https://x.com/intent/post?url=${url}&text=${title}`)
+    expect(buildShareUrl("telegram", params)).toBe(`https://t.me/share/url?url=${url}&text=${title}`)
   })
 
-  it("keeps query characters from leaking into the share link", () => {
-    const link = new URL(buildShareUrl("twitter", params))
-    expect(link.searchParams.get("url")).toBe(params.url)
-    expect(link.searchParams.get("text")).toBe(params.title)
-  })
-
-  it("returns no link for the native share sheet", () => {
-    expect(buildShareUrl("native", params)).toBe("")
+  it("keeps query characters from leaking into the share URL", () => {
+    for (const platform of ["x", "telegram"] as const) {
+      const shareUrl = new URL(buildShareUrl(platform, params))
+      expect(shareUrl.searchParams.get("url")).toBe(params.url)
+      expect(shareUrl.searchParams.get("text")).toBe(params.title)
+    }
   })
 })

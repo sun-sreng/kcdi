@@ -1,50 +1,71 @@
-import { useCallback } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
-import { SocialPlatform } from "./social-share-type"
-import { buildShareUrl, openShareWindow } from "./social-share-utils"
+import { COPY_LINK_STATUS_DURATION_MS } from "./social-share-constants"
+import type { CopyLinkStatus, SharePlatform } from "./social-share-type"
+import { buildShareUrl, canUseShareSheet, isShareCancelled, openSharePopup } from "./social-share-utils"
 
-interface UseShareProps {
-  url: string
+interface UseSocialShareOptions {
+  url?: string
   title: string
   description: string
-  onShare?: (platform: SocialPlatform) => void
-  onError?: (platform: SocialPlatform, error: unknown) => void
+  onShare?: (platform: SharePlatform) => void
+  onError?: (platform: SharePlatform, error: unknown) => void
 }
 
-export const useShare = ({ url, title, description, onShare, onError }: UseShareProps) => {
-  const handleShare = useCallback(
-    async (platform: SocialPlatform) => {
+export function useSocialShare({ url, title, description, onShare, onError }: UseSocialShareOptions) {
+  const { copyLinkStatus, copyLink } = useCopyLink()
+
+  const share = useCallback(
+    async (platform: SharePlatform) => {
+      // Read at click time, so a footer that outlives a navigation shares the current page.
+      const pageUrl = url ?? window.location.href
+
       try {
-        const canUseNativeShare = typeof navigator !== "undefined" && navigator.share
-
-        if (platform === "native" && canUseNativeShare) {
-          await navigator.share({
-            title,
-            text: description,
-            url,
-          })
+        if (platform !== "native") {
+          openSharePopup(buildShareUrl(platform, { url: pageUrl, title }))
+        } else if (canUseShareSheet()) {
+          await navigator.share({ title, text: description, url: pageUrl })
         } else {
-          const shareUrl = buildShareUrl(platform, { url, title, description })
-          if (!shareUrl) {
-            throw new Error(`Failed to build share URL for platform: ${platform}`)
-          }
-
-          openShareWindow(shareUrl)
+          // Most desktop browsers have no share sheet: copy the link instead.
+          await copyLink(pageUrl)
         }
-
         onShare?.(platform)
       } catch (error) {
-        // Handle user cancellation gracefully (don't log as error)
-        if (error instanceof Error && error.name === "AbortError") {
-          return
-        }
-        onError?.(platform, error)
+        if (!isShareCancelled(error)) onError?.(platform, error)
       }
     },
-    [url, title, description, onShare, onError]
+    [url, title, description, onShare, onError, copyLink]
   )
 
-  return {
-    handleShare,
-  }
+  return { share, copyLinkStatus }
+}
+
+/** Copies a link and reports the result for a short while, then goes back to "idle". */
+function useCopyLink() {
+  const [copyLinkStatus, setCopyLinkStatus] = useState<CopyLinkStatus>("idle")
+  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(() => () => clearTimeout(resetTimer.current), [])
+
+  const showCopyLinkStatus = useCallback((status: CopyLinkStatus) => {
+    setCopyLinkStatus(status)
+    clearTimeout(resetTimer.current)
+    resetTimer.current = setTimeout(() => setCopyLinkStatus("idle"), COPY_LINK_STATUS_DURATION_MS)
+  }, [])
+
+  /** Rejects when clipboard access is denied (permissions, insecure origin), after showing "failed". */
+  const copyLink = useCallback(
+    async (link: string) => {
+      try {
+        await navigator.clipboard.writeText(link)
+      } catch (error) {
+        showCopyLinkStatus("failed")
+        throw error
+      }
+      showCopyLinkStatus("copied")
+    },
+    [showCopyLinkStatus]
+  )
+
+  return { copyLinkStatus, copyLink }
 }

@@ -1,26 +1,37 @@
-import { SocialPlatform } from "./social-share-type"
+import type { ShareLinkPlatform } from "./social-share-type"
 
-interface ShareParams {
+interface ShareUrlParams {
   url: string
   title: string
-  description: string
 }
 
-export const buildShareUrl = (platform: SocialPlatform, { url, title }: ShareParams): string => {
+/** The platform's share page for `url`, prefilled with `title` where the platform accepts one. */
+export function buildShareUrl(platform: ShareLinkPlatform, { url, title }: ShareUrlParams): string {
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
 
-  const shareUrls: Record<SocialPlatform, string> = {
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    telegram: `https://telegram.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
-    native: "",
+  switch (platform) {
+    case "facebook":
+      return `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`
+    case "x":
+      return `https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`
+    case "linkedin":
+      return `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`
+    case "telegram":
+      return `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`
   }
-
-  return shareUrls[platform]
 }
 
-export const openShareWindow = (url: string): void => {
-  window.open(url, "share-dialog", "width=600,height=400,toolbar=0,status=0,location=0,menubar=0")
+/** Opens a share page in a small popup that can't reach back into this page. */
+export function openSharePopup(shareUrl: string): void {
+  window.open(shareUrl, "share-dialog", "popup,width=600,height=500,noopener,noreferrer")
+}
+
+export function canUseShareSheet(): boolean {
+  return typeof navigator.share === "function"
+}
+
+/** The visitor closed the share sheet without sharing: not an error. */
+export function isShareCancelled(error: unknown): boolean {
+  return error instanceof Error && error.name === "AbortError"
 }
