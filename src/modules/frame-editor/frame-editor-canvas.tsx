@@ -24,7 +24,7 @@ export const CanvasEditor = ({
 }) => {
   return (
     <Card className="flex flex-col">
-      <CardHeader className="pb-4">
+      <CardHeader>
         <CardTitle className="text-lg">Preview & Adjust</CardTitle>
         <CardDescription>Drag to position and pinch or use the slider to zoom.</CardDescription>
       </CardHeader>
@@ -39,13 +39,13 @@ export const CanvasEditor = ({
         </div>
       </CardContent>
       {userImage && (
-        <CardFooter className="flex-col items-stretch gap-4 pt-4">
+        <CardFooter className="flex-col items-stretch gap-4">
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Zoom</span>
               <span className="font-medium">{Math.round(scale * 100)}%</span>
             </div>
-            <Slider value={[scale]} onValueChange={(value) => setScale(value[0])} min={MIN_SCALE} max={MAX_SCALE} step={SCALE_STEP} className="touch-manipulation" />
+            <Slider value={scale} onValueChange={setScale} min={MIN_SCALE} max={MAX_SCALE} step={SCALE_STEP} className="touch-manipulation" />
           </div>
           <Button onClick={onDownload} size="lg" className="touch-manipulation">
             <Download className="mr-2 h-4 w-4" />

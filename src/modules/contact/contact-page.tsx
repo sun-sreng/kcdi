@@ -1,7 +1,7 @@
 import { Heart, Mail, MapPin, MessageSquare, Phone } from "lucide-react"
 
 import { Container } from "@/shared/components/container"
-import { Button } from "@/shared/components/ui/button"
+import { Button, buttonVariants } from "@/shared/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 import type { ContactChannel, ContactContent } from "./contact-content-schema"
@@ -97,11 +97,15 @@ export function ContactPage({ content }: { content: ContactContent }) {
               <div className="flex gap-2">
                 {social.map((link) =>
                   link.url ? (
-                    <Button key={link.label} asChild variant="outline" size="sm" className="flex-1">
-                      <a href={link.url} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    </Button>
+                    <a
+                      key={link.label}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={buttonVariants({ variant: "outline", size: "sm", className: "flex-1" })}
+                    >
+                      {link.label}
+                    </a>
                   ) : (
                     <Button key={link.label} variant="outline" size="sm" className="flex-1">
                       {link.label}
@@ -115,7 +119,7 @@ export function ContactPage({ content }: { content: ContactContent }) {
       </div>
 
       <Card className="mt-12">
-        <CardContent className="">
+        <CardContent>
           <div className="text-center">
             <h3 className="mb-2 text-lg font-semibold">{copy.responseTimeTitle}</h3>
             <p className="text-muted-foreground">{copy.responseTimeText}</p>

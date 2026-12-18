@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react"
 
 import { GitHubIcon } from "@/shared/components/icons/github-icon"
-import { Button } from "@/shared/components/ui/button"
+import { buttonVariants } from "@/shared/components/ui/button"
 import { Skeleton } from "@/shared/components/ui/skeleton"
 
 export function GitHubLink() {
   return (
-    <Button asChild size="sm" variant="ghost" className="h-8 shadow-none">
-      <a href="https://github.com/sun-sreng/kcdi" target="_blank" rel="noreferrer">
-        <GitHubIcon />
-        <StarsCount />
-      </a>
-    </Button>
+    <a href="https://github.com/sun-sreng/kcdi" target="_blank" rel="noreferrer" className={buttonVariants({ size: "sm", variant: "ghost", className: "h-8 shadow-none" })}>
+      <GitHubIcon />
+      <StarsCount />
+    </a>
   )
 }
 

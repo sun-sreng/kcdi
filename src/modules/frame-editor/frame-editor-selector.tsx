@@ -9,7 +9,7 @@ import type { Frame } from "./frame-editor-type"
 export const FrameSelector = ({ selectedFrameId, onSelectFrame }: { selectedFrameId: string; onSelectFrame: (frame: Frame) => void }) => {
   return (
     <Card>
-      <CardHeader className="pb-4">
+      <CardHeader>
         <CardTitle className="text-lg">Choose Frame</CardTitle>
         <CardDescription>Select a frame to apply to your profile picture.</CardDescription>
       </CardHeader>

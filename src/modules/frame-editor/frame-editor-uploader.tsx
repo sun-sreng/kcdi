@@ -20,7 +20,7 @@ export const ImageUploader = ({ onImageUpload }: { onImageUpload: (file: File) =
 
   return (
     <Card>
-      <CardHeader className="pb-4">
+      <CardHeader>
         <CardTitle className="text-lg">Upload Image</CardTitle>
         <CardDescription>Drag and drop your photo or tap to browse.</CardDescription>
       </CardHeader>
