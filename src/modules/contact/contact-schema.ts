@@ -9,3 +9,8 @@ export const contactSchema = z.object({
   /** Honeypot: hidden from people, filled in by bots. */
   website: z.string().optional(),
 })
+
+/** What the server function receives: the message plus the Turnstile token (2048 characters at most). */
+export const contactSubmissionSchema = contactSchema.extend({
+  turnstileToken: z.string().min(1).max(2048),
+})

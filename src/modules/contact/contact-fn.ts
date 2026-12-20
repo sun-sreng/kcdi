@@ -1,15 +1,17 @@
 import { createServerFn } from "@tanstack/react-start"
 
-import { CONTACT_SUBMIT_ERROR } from "./contact-constants"
-import { contactSchema } from "./contact-schema"
-import { getContactContent, insertContactMessage, sendContactNotification } from "./contact.server"
+import { CONTACT_SUBMIT_ERROR, CONTACT_VERIFY_ERROR } from "./contact-constants"
+import { contactSubmissionSchema } from "./contact-schema"
+import { getContactContent, insertContactMessage, sendContactNotification, verifyContactSender } from "./contact.server"
 
-/** Validates, stores and emails a message from the contact form. A public POST endpoint. */
+/** Validates, checks with Turnstile, stores and emails a message from the contact form. A public POST endpoint. */
 export const submitContactMessage = createServerFn({ method: "POST" })
-  .validator(contactSchema)
+  .validator(contactSubmissionSchema)
   .handler(async ({ data }) => {
     // Bots fill the hidden honeypot field: report success, store nothing.
     if (data.website?.trim()) return { ok: true as const }
+
+    if (!(await verifyContactSender(data.turnstileToken))) return { ok: false as const, error: CONTACT_VERIFY_ERROR }
 
     try {
       await insertContactMessage(data)

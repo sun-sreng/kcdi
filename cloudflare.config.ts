@@ -9,6 +9,8 @@ export default {
   worker: {
     name: "kcdi",
     compatibilityDate: "2026-12-08",
+    /** Must also be in the Turnstile widget's domain list, or the contact form rejects every message. */
+    domains: ["kcdi.gmana.co"],
     observability: {
       enabled: true,
     },
@@ -22,6 +24,8 @@ export default {
         destinationAddress: CONTACT_EMAIL_TO,
         allowedSenderAddresses: [CONTACT_EMAIL_FROM],
       }),
+      /** Secret key of the Turnstile widget on the contact form. */
+      TURNSTILE_SECRET: bindings.secret(),
       CONTACT_EMAIL_TO: bindings.text(CONTACT_EMAIL_TO),
       CONTACT_EMAIL_FROM: bindings.text(CONTACT_EMAIL_FROM),
     },

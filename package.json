@@ -48,6 +48,8 @@
     "vitest": "^5.1.2"
   },
   "trustedDependencies": [
-    "@tailwindcss/oxide"
+    "@tailwindcss/oxide",
+    "esbuild",
+    "workerd"
   ]
 }

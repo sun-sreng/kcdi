@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { contactSchema } from "./contact-schema"
+import { contactSchema, contactSubmissionSchema } from "./contact-schema"
 
 const valid = {
   name: "Ann",
@@ -57,5 +57,14 @@ describe("contactSchema", () => {
   it("keeps the honeypot optional and passes it through", () => {
     expect(contactSchema.safeParse(valid).success).toBe(true)
     expect(contactSchema.parse({ ...valid, website: "http://spam.example" }).website).toBe("http://spam.example")
+  })
+})
+
+describe("contactSubmissionSchema", () => {
+  it("requires a Turnstile token of at most 2048 characters", () => {
+    expect(contactSubmissionSchema.safeParse(valid).success).toBe(false)
+    expect(contactSubmissionSchema.safeParse({ ...valid, turnstileToken: "" }).success).toBe(false)
+    expect(contactSubmissionSchema.safeParse({ ...valid, turnstileToken: "t".repeat(2049) }).success).toBe(false)
+    expect(contactSubmissionSchema.safeParse({ ...valid, turnstileToken: "t".repeat(2048) }).success).toBe(true)
   })
 })

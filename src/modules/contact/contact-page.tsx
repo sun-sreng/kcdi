@@ -84,36 +84,38 @@ export function ContactPage({ content }: { content: ContactContent }) {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xl">
-                <Heart className="h-5 w-5 text-primary" />
-                {copy.communityTitle}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-4 text-muted-foreground">{copy.communityText}</p>
-              <div className="flex gap-2">
-                {social.map((link) =>
-                  link.url ? (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={buttonVariants({ variant: "outline", size: "sm", className: "flex-1" })}
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Button key={link.label} variant="outline" size="sm" className="flex-1">
-                      {link.label}
-                    </Button>
-                  )
-                )}
-              </div>
-            </CardContent>
-          </Card>
+          {social.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Heart className="h-5 w-5 text-primary" />
+                  {copy.communityTitle}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-4 text-muted-foreground">{copy.communityText}</p>
+                <div className="flex gap-2">
+                  {social.map((link) =>
+                    link.url ? (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={buttonVariants({ variant: "outline", size: "sm", className: "flex-1" })}
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Button key={link.label} variant="outline" size="sm" className="flex-1">
+                        {link.label}
+                      </Button>
+                    )
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
 

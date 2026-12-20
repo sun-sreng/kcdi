@@ -60,7 +60,7 @@ function TextField({ form, name, label, placeholder, type = "text", autoComplete
 }
 
 export function ContactForm() {
-  const { form, status, submitError } = useContactForm()
+  const { form, status, submitError, turnstileRef } = useContactForm()
   // Until React has hydrated, a click would do a native submit that stores nothing.
   // Keeping the button disabled also blocks Enter-key submits from the fields.
   const hydrated = useHydrated()
@@ -106,6 +106,9 @@ export function ContactForm() {
               />
             )}
           </form.Field>
+
+          {/* Cloudflare Turnstile. The fixed height stops the button from moving when the widget loads. */}
+          <div ref={turnstileRef} className="min-h-[65px]" />
 
           <form.Subscribe selector={(state) => state.isSubmitting}>
             {(isSubmitting) => (

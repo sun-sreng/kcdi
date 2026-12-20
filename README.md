@@ -52,7 +52,7 @@ Check a deploy without uploading it with `cf deploy --dry-run`.
   `hooks/use-scroll.ts`, and `utils/seo.ts`, which builds a page's title,
   description, Open Graph and Twitter tags for a route's `head()`.
 - `src/infrastructure/` — platform integrations: the Drizzle database client
-  (`db.server.ts`), Google Tag Manager, and `site-origin.ts`, the origin the
+  (`db.server.ts`), Google Tag Manager, Turnstile, and `site-origin.ts`, the origin the
   site is served from, taken from the request and used for absolute
   share-image URLs. robots.txt and the sitemap also use the request's origin,
   so no site URL needs configuring.
@@ -131,7 +131,24 @@ migration once it has been applied anywhere.
 | Variable                     | Used for                                                    |
 | ---------------------------- | ----------------------------------------------------------- |
 | `VITE_GOOGLE_TAG_MANAGER_ID` | Google Tag Manager container ID (GTM is skipped when unset) |
+| `VITE_TURNSTILE_SITE_KEY`    | Site key of the contact form's Turnstile widget (required)  |
 
-It is inlined at build time, so set it where the build runs: in a `.env` file
+They are inlined at build time, so set them where the build runs: in a `.env` file
 for `bun run deploy` from your machine (`.env*` files are gitignored), or in
 the build settings if you deploy with Workers Builds.
+
+## Spam protection (Turnstile)
+
+The contact form uses [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/).
+The server checks each token before storing a message, and only accepts tokens
+issued for the `contact` action on the hostname that received the request.
+
+`bun run dev` uses Cloudflare's always-passing test keys, so it needs no setup.
+Production builds, including `bun run preview`, need a real widget:
+
+- its site key, as `VITE_TURNSTILE_SITE_KEY` when building;
+- its secret key, as the Worker secret `TURNSTILE_SECRET`
+  (`bunx cf workers secrets update TURNSTILE_SECRET --worker kcdi`);
+- every production hostname in the widget's domain list. Leave `localhost` out.
+
+Without them, the form rejects every message.
